@@ -143,10 +143,10 @@ latest = r;                  // volatile 참조를 다 만든 뒤 한 번만 바
 | 따로 올리기 | 안 올라감, A 만 올라감, 다 올라감 | "A 는 올라갔고 목록만 빠졌다" 를 따로 알아내 처리해야 한다 |
 | 한 번에 올리기 | 안 올라감, 다 올라감 | 남은 조각으로 처음부터 다시 계산하면 끝난다 |
 
-### 워크플로를 둘로 나누면 조용히 멈춘다
+### 워크플로를 둘로 나누면 두 번째 워크플로가 실행되지 않는다
 
 "A 를 올리면 main 의 push 를 받는 다른 워크플로가 B 를 만든다" 도 떠올리기 쉬운 설계다.
-GitHub Actions 에서는 이 설계가 멈춘다. [`GITHUB_TOKEN` 문서](https://docs.github.com/en/actions/concepts/security/github_token#when-github_token-triggers-workflow-runs)의 규칙 때문이다.
+GitHub Actions 에는 이 설계가 맞지 않는다. [`GITHUB_TOKEN` 문서](https://docs.github.com/en/actions/concepts/security/github_token#when-github_token-triggers-workflow-runs)의 규칙 때문이다.
 
 > When you use the repository's `GITHUB_TOKEN` to perform tasks, events triggered by the `GITHUB_TOKEN`, with the exception of `workflow_dispatch` and `repository_dispatch`, will not create a new workflow run.
 
@@ -184,7 +184,7 @@ config:
 flowchart TD
     R[push 가 실패로 끝났다]:::fail --> F[원격 main 을 다시 읽는다]:::git
     F --> Q1{base 그대로인가}:::check
-    Q1 -->|그대로| E1[아무도 안 바꿨는데 거절됐다<br/>권한이나 보호 규칙 문제로 멈춘다]:::fail
+    Q1 -->|그대로| E1[아무도 안 바꿨는데 거절됐다<br/>권한이나 보호 규칙 문제로 보고 실패로 끝낸다]:::fail
     Q1 -->|바뀌었다| Q2{내 B 가 들어 있는가}:::check
     Q2 -->|들어 있다| OK[실제로는 반영됐다<br/>응답만 잃었다. 성공으로 본다]:::ok
     Q2 -->|없다| RE[다른 PR 이 먼저 머지됐다<br/>최신 main 에서 다시 만든다]:::local
@@ -225,7 +225,7 @@ OpenAPI 계약 저장소라면 앞의 두 층이 핵심이다. 계약 파일 두
 - **main 에 직접 push 해야 한다.** 브랜치 보호를 걸면 규칙을 건너뛸 수 있는 봇 토큰이 필요하다. 토큰이 없으면 발행을 실패로 남겼다. 조용히 다른 경로로 새지 않게 하려는 것이다.
 - **발행 검사는 push 전에 끝낸다.** push 뒤에 검사가 실패하면 이미 공개된 것을 되돌려야 하고, 사용자는 잘못된 상태를 한 번 본다.
 - **발행 봇은 한 번에 하나만 돈다.** fast-forward 검사가 경합은 막지만, 두 실행이 서로 밀어내며 재시도를 다 쓰는 일은 막지 못한다. GitHub Actions 의 `concurrency` 그룹으로 하나씩 돌게 했다.
-- **CI 를 통과하지 못한 조각이 머지되면 발행이 그 조각에서 멈춘다.** 이미 머지된 조각은 PR 로 고칠 수 없어서, 수동 실행에 "이 조각은 건너뛴다" 입력을 두었다.
+- **CI 를 통과하지 못한 조각이 머지되면 그 조각 때문에 발행이 실패한다.** 이미 머지된 조각은 PR 로 고칠 수 없어서, 수동 실행에 "이 조각은 건너뛴다" 입력을 두었다.
 
 ## 검증한 방법
 
