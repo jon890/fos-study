@@ -69,7 +69,6 @@ AI 기능 개발부터 AI에 넣을 문서의 품질, 결과 평가와 운영 �
 | 2026.04–현재 | HTTP 200 응답 안의 오류 코드를 지표로 만들고 대시보드 개선 | [HTTP 200 응답 안의 OCR 오류를 운영 지표로 만들기](ocr-business-error-monitoring.md) |
 | 2026.04–현재 | 배포, 파드 증감, 노드 교체의 연결 실패 대응과 호출자 커넥션 회복 | [OCR 오토스케일 전환의 connection 에러를 양쪽에서 막기](ocr-scale-connection-resilience.md) |
 | 2026.06–2026.08 | API Gateway 제거에 따른 경로 변환, HTTPS, IP 접근 제어와 진입점 전환 | [API Gateway를 제거하고 공인 LoadBalancer로 직접 노출하기](ocr-api-gateway-removal.md) |
-| 2026.12 | 유지보수가 끝난 컨트롤러를 교체하고 응답과 주소를 유지 | [ingress-nginx를 Gateway API 기반 진입점으로 바꾼 과정](ingress-nginx-to-gateway-api.md) |
 
 ## RAG 데이터 파이프라인
 
@@ -97,4 +96,4 @@ AI 기능 개발부터 AI에 넣을 문서의 품질, 결과 평가와 운영 �
 | 기간 | 진행한 작업 | 문서 |
 | --- | --- | --- |
 | 2026.05–현재 | 지표, 로그, 요청 ID를 연결하고 반복 오류를 분류해 개선 작업으로 연결 | [운영 지표와 주간 오류 분류 루프](observability-to-error-triage-loop.md) |
-| 2026.12 | 공통 라이브러리와 여러 서비스의 메이저 버전 전환, 기존 동작 검증 | [Spring Boot 4로 올리면서 기존 동작을 지킨 방법](spring-boot-4-migration.md) |
+| 2026.12 | 메이저 버전 전환에서 조용히 달라진 동작과 지표 수집 실패 해결 | [Spring Boot 4로 올리면서 기존 동작을 지킨 방법](spring-boot-4-migration.md) |

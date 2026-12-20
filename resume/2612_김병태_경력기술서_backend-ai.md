@@ -44,7 +44,7 @@
 | Frontend | TypeScript, Next.js, React, Svelte, Server Actions, SSE |
 | Storage | MySQL, PostgreSQL, Redis, OpenSearch, Ehcache, Azure Blob Storage |
 | Messaging | RabbitMQ, Apache Kafka, Redis Streams, SQS |
-| Infra | Kubernetes, Gateway API, Helm, ArgoCD, Docker, NHN Cloud, AWS, Azure, Prometheus, Grafana |
+| Infra | Kubernetes, Helm, ArgoCD, Docker, NHN Cloud, AWS, Azure, Prometheus, Grafana |
 | Test / Quality | JUnit 5, Testcontainers, spring-batch-test, JaCoCo, SonarQube, golden set, NED, 표 셀 F1 |
 | AI Development | Claude Code, Cursor Rules, agent workflow, LLM code review, reusable skills and CLI |
 
@@ -93,21 +93,6 @@
 - 요청 내용과 전달 이력으로 담당 저장소를 추천하고, 근거가 부족하면 사람이 고르게 했습니다.
 
 자세한 내용은 [팀 업무용 AI 비서](../task/ai-service-team/team-work-assistant.md)에서 확인할 수 있습니다.
-
-### Spring Boot 4 전환
-
-**기간**: 2026.12
-
-공통 라이브러리와 검색 서비스, OCR API 서버를 Spring Boot 3.5에서 4로 올렸습니다.
-
-- 전환 전에 JSON 입출력을 테스트로 고정하고, OCR API는 Spring Boot와 Jackson 전환을 두 단계로 나눴습니다.
-- Spring Batch 6에서 달라진 잡 파라미터와 메타데이터 처리를 기존 동작에 맞춰 DB 변경 없이 되돌릴 수 있게 했습니다.
-- Prometheus의 중복된 `Accept` 파라미터 때문에 생긴 406 오류를 재현하고 공통 라이브러리에서 해결했습니다.
-- 공통 라이브러리가 Spring 런타임 버전을 강제하지 않도록 의존성 경계를 바꿨습니다.
-
-검색 서비스는 운영 브랜치까지, OCR API는 개발 브랜치까지 병합했습니다.
-
-자세한 내용은 [Spring Boot 4 전환](../task/ai-service-team/spring-boot-4-migration.md)에서 확인할 수 있습니다.
 
 ### 다중 소스 RAG 벡터 색인 파이프라인
 
@@ -184,8 +169,6 @@ OCR 모델 서버의 배포, 오토스케일 전환 때 기동 전 요청과 종
 - Gateway부터 모델 서버까지 `X-Request-Id`를 전파해 로그를 연결했습니다.
 - 외부용 Ingress Controller, LoadBalancer, HTTPS와 IP 접근 제어를 구성했습니다.
 - 기존 경로와 새 경로의 응답 등가성, 접근 차단과 지속 부하를 검증했습니다.
-- 유지보수가 끝난 ingress-nginx를 Gateway API 기반 컨트롤러로 바꾸면서 주소와 응답 동작을 유지했습니다.
-- 전환 전후의 매니페스트를 자동으로 비교하고, 요청이 없는 것을 확인한 뒤 옛 컨트롤러를 내렸습니다.
 
 도달할 수 없는 모델 주소의 연결 실패를 약 30초에서 2.1초로 줄였습니다.
 기동과 종료 양쪽의 연결 실패를 서버와 호출자 계층에서 함께 방어했습니다.
@@ -194,7 +177,13 @@ Java 21, Spring Boot 3.x, WebClient, Reactor Netty, Python, gRPC, Envoy, Kuberne
 
 - [OCR 오토스케일 연결 안정화](../task/ai-service-team/ocr-scale-connection-resilience.md)
 - [OCR 공인 진입점 전환](../task/ai-service-team/ocr-api-gateway-removal.md)
-- [Gateway API 기반 진입점 전환](../task/ai-service-team/ingress-nginx-to-gateway-api.md)
+
+### Spring Boot 4 전환
+
+- 공통 라이브러리와 여러 서비스를 올리면서 컴파일로 드러나지 않는 배치 파라미터, JSON과 설정 로딩의 변화를 테스트로 확인했습니다.
+- 배포 뒤 Prometheus 수집이 406으로 실패한 원인을 재현하고 공통 라이브러리에서 해결했습니다.
+
+자세한 내용은 [Spring Boot 4 전환](../task/ai-service-team/spring-boot-4-migration.md)에서 확인할 수 있습니다.
 
 ### AI 웹툰 제작 도구
 
@@ -307,17 +296,6 @@ Next.js 16, React 19, TypeScript, PostgreSQL, Prisma, Zod, Gemini API
 
 ## 개인 프로젝트
 
-### fos-assistant
-
-- 가족이나 작은 그룹이 자기 서버에서 함께 쓰는 AI 비서를 개발하고 있습니다.
-- 로그인과 결제 인증처럼 사람이 필요한 단계에서 같은 브라우저 화면을 넘겨받고, 비서가 이어서 진행하게 했습니다.
-- 결제 직전에 승인한 조건과 주문서를 다시 비교하고, 결과를 모르는 결제는 다시 제출하지 않게 했습니다.
-- 하위 작업의 동시 실행 수를 제한해 작업 중에도 사용자의 새 메시지를 받게 했습니다.
-- 구매 선택 화면과 서버는 구현했으며, 일반 대화의 구매 요청을 새 흐름으로 바꾸는 작업이 남아 있습니다.
-- 실행 엔진은 오픈소스 Hermes Agent를 사용합니다.
-- GitHub: https://github.com/jon890/fos-assistant
-- 상세: [가족용 AI 비서](../task/personal-projects/fos-assistant-human-handoff.md)
-
 ### fos-skills
 
 - 스펙, 설계, 구현, 검증과 머지를 여러 AI 에이전트가 나눠 맡는 개발 흐름을 스킬로 만들었습니다.
@@ -328,7 +306,7 @@ Next.js 16, React 19, TypeScript, PostgreSQL, Prisma, Zod, Gemini API
 
 ### dooray-cli
 
-- 협업 시스템의 업무, 위키, 메일, 메신저와 드라이브 기능을 TypeScript CLI로 통합했습니다.
+- 협업 시스템의 업무, 위키, 메일과 첨부 기능을 TypeScript CLI로 통합했습니다.
 - 모든 명령에 `--json`과 `--quiet` 계약을 제공해 AI 에이전트가 결과를 파싱할 수 있게 했습니다.
 - 비대화형 실행과 파일 입력을 지원해 자동화 파이프라인에서 재사용할 수 있게 했습니다.
 - LLM 4개 역할을 이용한 PR 코드리뷰를 CI에 연결했습니다.
@@ -336,7 +314,7 @@ Next.js 16, React 19, TypeScript, PostgreSQL, Prisma, Zod, Gemini API
 
 ### nhncloud-cli
 
-- Compute, VPC, Deploy, Pipeline, Private DNS, Container Registry와 Kubernetes 등의 클라우드 명령을 하나의 CLI로 통합했습니다.
+- Compute, VPC, Deploy, Container Registry와 Kubernetes 등 98개 클라우드 명령을 하나의 CLI로 통합했습니다.
 - `commands --json`으로 에이전트가 런타임에 전체 명령 구조를 발견할 수 있게 했습니다.
 - 명령별 JSON 응답과 표준 종료 코드를 정의해 자동 운영의 실패 판단을 일관되게 만들었습니다.
 - GitHub: https://github.com/jon890/nhncloud-cli
