@@ -17,7 +17,7 @@ Java와 Spring Boot로 운영 서비스를 개발해 온 8년차 백엔드 개�
 ### 백엔드 시스템 설계와 운영
 
 - Java 11, 17, 21과 Spring Boot 2.6, 3.x 기반 운영 서비스를 개발했습니다.
-- 보상이 중복 지급되지 않게 비관적 락을 적용하고, 배포 중 끊긴 분석을 다른 서버가 이어받게 했습니다.
+- 추천 보상이 중복 지급되지 않도록 비관적 락을 적용했습니다.
 - 기능을 한 번에 교체하기보다 테스트 안전망과 작은 변경을 통해 점진적으로 구조를 개선했습니다.
 
 ### AI 서비스와 지식 기반
@@ -50,7 +50,7 @@ Java와 Spring Boot로 운영 서비스를 개발해 온 8년차 백엔드 개�
 | Frontend | TypeScript, Next.js, React, Svelte, Server Actions, SSE |
 | Storage | MySQL, PostgreSQL, Redis, OpenSearch, Ehcache, Azure Blob Storage |
 | Messaging | RabbitMQ, Apache Kafka, Redis Streams |
-| Infra | Kubernetes, Helm, ArgoCD, Docker, NHN Cloud, AWS, Azure, Prometheus, Grafana |
+| Infra | Kubernetes, Docker, NHN Cloud, AWS, Azure, Prometheus, Grafana |
 | Test / Quality | JUnit 5, spring-batch-test, golden set, NED, 표 셀 F1 |
 | AI Development | Claude Code, Cursor Rules, agent workflow, LLM code review, reusable skills and CLI |
 
@@ -86,7 +86,6 @@ Java와 Spring Boot로 운영 서비스를 개발해 온 8년차 백엔드 개�
 - 분석을 탐색 실행과 작성 실행으로 나누고, 결과 JSON 스키마는 작성 실행에만 적용했습니다.
 - 근거를 원본과 대조하고, 적용 조건이 맞지 않는 의료 지침은 조회 단계에서 제외했습니다.
 - 센서 요약에 관측 공백과 밤 시간대, 장기 변화를 남기고 수집 장애를 사람의 상태 변화와 구분했습니다.
-- 멱등 키와 소유 토큰으로 배포 중 끊긴 분석을 다른 서버가 이어받게 했습니다.
 - 가상 사례 반복 실행, 다른 모델의 항목별 심사와 운영 결과 비교로 이어지는 평가 체계를 설계하고 개발했습니다.
 
 #### 결과
@@ -182,27 +181,23 @@ Python 3.11, FastAPI, ProcessPoolExecutor, docling, PaddleOCR, Docker, Prometheu
 
 자세한 내용은 [Document Parser 운영과 개선](../task/ai-service-team/document-parser.md)에서 확인할 수 있습니다.
 
-### OCR API와 배포 경로 안정화
+### OCR API와 모델 서버 연결 안정화
 
 **기간**: 2026.04 ~ 현재
 
-OCR 모델 서버의 배포, 오토스케일 전환 때 기동 전 요청과 종료 중 연결 단절이 발생했습니다.
-기존 API Gateway를 제거한 뒤에는 HTTPS, 경로 변환과 접근 제어를 직접 책임져야 했습니다.
+OCR 모델 서버를 배포하거나 오토스케일로 서버 수가 바뀔 때, 준비되지 않은 서버로 요청이 가거나 처리 중인 연결이 끊겼습니다.
 
 - 모델 서버의 준비 신호 뒤에 Envoy가 요청을 받도록 기동 순서를 고쳤습니다.
 - gRPC 종료 유예, 프로세스 신호 전달과 Envoy drain 순서를 맞췄습니다.
 - OCR API의 커넥션 수명, 2초 연결 제한과 안전한 오류만 다시 보내는 재시도 정책을 적용했습니다.
 - Gateway부터 모델 서버까지 `X-Request-Id`를 전파해 로그를 연결했습니다.
-- 외부용 Ingress Controller, LoadBalancer, HTTPS와 IP 접근 제어를 구성했습니다.
-- 기존 경로와 새 경로의 응답 등가성, 접근 차단과 지속 부하를 검증했습니다.
 
 도달할 수 없는 모델 주소의 연결 실패를 약 30초에서 2.1초로 줄였습니다.
 기동과 종료 양쪽의 연결 실패를 서버와 호출자 계층에서 함께 방어했습니다.
 
-Java 21, Spring Boot 3.x, WebClient, Reactor Netty, Python, gRPC, Envoy, Kubernetes, Helm, ArgoCD
+Java 21, Spring Boot 3.x, WebClient, Reactor Netty, Python, gRPC, Envoy, Kubernetes
 
 - [OCR 오토스케일 연결 안정화](../task/ai-service-team/ocr-scale-connection-resilience.md)
-- [OCR 공인 진입점 전환](../task/ai-service-team/ocr-api-gateway-removal.md)
 
 ### AI 웹툰 제작 도구
 
@@ -270,6 +265,8 @@ Next.js 16, React 19, TypeScript, PostgreSQL, Prisma, Zod, Gemini API
 - [슬롯 스핀 성능 개선](../task/nsc-slot/slot-spin-performance.md)
 
 ### AI 에이전트 기반 개발 방식 도입
+
+**기간**: 2025.04 ~ 2025.11
 
 - 코드 위치, 도메인 객체, 게임 규칙과 검토 기준을 20개 이상의 Cursor Rules로 만들었습니다.
 - 에이전트가 존재하지 않는 클래스나 메서드를 사용하는 문제를 정확한 패키지와 제약 정보로 줄였습니다.

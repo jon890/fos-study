@@ -17,7 +17,7 @@ Java와 Spring Boot로 운영 서비스를 개발해 온 8년차 백엔드 개�
 | AI 에이전트가 쓰는 규칙과 CLI | 도메인을 모르는 에이전트의 잘못된 구현과 반복 업무 | 도메인 규칙 작성, CLI 개발, 검토 절차 설계 | Cursor Rules, TypeScript CLI, LLM review |
 | 다중 소스 RAG 색인 | 느린 I/O와 중간 실패, 출처별 확장 | 배치 구조와 주요 처리 단계 개발 | Java 21, Spring Batch, OpenSearch |
 | 문서 파싱 품질 플랫폼 | 변환 품질 회귀와 워커 운영 불안정 | 품질 검증, 병렬화, 운영 개선 | Python, FastAPI, OCR, golden set |
-| OCR API, 배포 안정화 | 오토스케일 연결 실패와 호출 경로 전환 | 호출자, 모델, 인프라 경계 개선 | Java 21, Reactor Netty, gRPC, Kubernetes |
+| OCR API, 모델 서버 연결 안정화 | 배포와 오토스케일 때 생기는 연결 실패 | 호출자와 모델 서버의 연결 처리 개선 | Java 21, Reactor Netty, gRPC, Kubernetes |
 | AI 웹툰 제작 도구 | 혼자 짧은 기간에 End-to-End AI 제품 완성 | 제품, 아키텍처, AI 파이프라인 | Next.js, TypeScript, Gemini, PostgreSQL |
 | 슬롯 백엔드 현대화 | 중복 구조, 캐시 동시성, 성능 병목 | 점진 리팩터링과 성능 개선 | Java 17, Spring Boot, Redis, MySQL |
 
@@ -55,10 +55,6 @@ Java와 Spring Boot로 운영 서비스를 개발해 온 8년차 백엔드 개�
 - 근거는 키로 인용하게 하고 값, 기록의 종류와 시각을 원본에서 확인했습니다.
 - 관측이 없는 것과 수집 장애를 사람의 상태 변화와 구분했습니다.
 - 모델은 이어지는 상황의 관찰만 답하고 다음 상태는 코드가 계산합니다.
-
-#### 실행의 연속성
-
-- 멱등 키로 원래 실행을 다시 찾고, 소유 토큰으로 늦게 끝난 서버의 저장을 막았습니다.
 
 #### 평가
 
@@ -111,7 +107,7 @@ Java와 Spring Boot로 운영 서비스를 개발해 온 8년차 백엔드 개�
 
 ## 프로젝트 3. AI 에이전트가 개발에 쓰는 규칙과 CLI
 
-**기간**: dooray-cli 2026.04 \~ 현재, nhncloud-cli 2026.05 \~ 현재, fos-skills 2026.07 \~ 현재
+**기간**: Cursor Rules 2025.04 \~ 2025.11, dooray-cli 2026.04 \~ 현재, nhncloud-cli 2026.05 \~ 현재, fos-skills 2026.07 \~ 현재
 
 ### 문제
 
@@ -304,21 +300,20 @@ OCR 워커는 병렬 처리, GPU 상태와 메모리 단편화 때문에 운영 
 
 - [Document Parser 운영과 개선](../task/ai-service-team/document-parser.md)
 
-## 프로젝트 6. OCR API와 배포 경로 안정화
+## 프로젝트 6. OCR API와 모델 서버 연결 안정화
 
 **기간**: 2026.04 ~ 현재
 
 ### 문제
 
 모델 서버의 배포와 오토스케일 전환 때 준비되지 않은 인스턴스로 요청이 가거나 처리 중인 연결이 끊겼습니다.
-API Gateway를 제거한 뒤에는 HTTPS, 경로 변환과 IP 접근 제어를 직접 책임져야 했습니다.
+모델 서버에 연결할 수 없을 때도 호출자가 약 30초를 기다려야 했습니다.
 
 ### 역할
 
 - OCR API의 연결 풀과 재시도 정책 개선
 - 모델 서버의 기동, 종료 순서 개선
-- 공인 LoadBalancer와 Ingress 기반 호출 경로 구성
-- 계층 간 요청 식별자 전파와 검증 도구 작성
+- 계층 간 요청 식별자 전파
 
 ### 설계와 구현
 
@@ -326,18 +321,15 @@ API Gateway를 제거한 뒤에는 HTTPS, 경로 변환과 IP 접근 제어를 �
 - gRPC 처리 시간에 맞춰 종료 유예와 프로세스 신호 전달을 조정했습니다.
 - 커넥션 최대 수명과 2초 연결 제한을 두고, 상대에 도달하지 않은 오류만 다시 보냈습니다.
 - Gateway부터 모델 서버까지 같은 `X-Request-Id`를 전파했습니다.
-- 접근 제어는 설정 존재가 아니라 허용되지 않은 주소가 실제로 차단되는지 검증했습니다.
 
 ### 결과
 
 - 도달할 수 없는 모델 주소의 연결 실패 시간을 약 30초에서 2.1초로 줄였습니다.
 - 기동과 종료 양쪽의 실패를 서버와 호출자 계층에서 함께 방어했습니다.
-- 기존 경로와 새 경로의 응답 등가성과 지속 부하를 검증할 수 있게 했습니다.
 
 ### 링크
 
 - [OCR 오토스케일 연결 안정화](../task/ai-service-team/ocr-scale-connection-resilience.md)
-- [OCR 공인 진입점 전환](../task/ai-service-team/ocr-api-gateway-removal.md)
 
 ## 프로젝트 7. AI 웹툰 제작 도구
 
