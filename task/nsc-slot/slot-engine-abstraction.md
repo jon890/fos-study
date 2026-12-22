@@ -183,7 +183,7 @@ private <T> T getDataWithReadLock(Supplier<T> getDataFunction) {
 ## 테스트 정비
 
 - `AbstractSlotUnitTest` → `AbstractSlotTest` 통합: 슬롯 단위 테스트의 기반 클래스를 정리
-- `SlotStaticDataLoader` static 메서드 직접 호출 제거: 테스트에서 모킹이 가능하도록 스프링 빈으로 전환
+- 테스트의 `SlotStaticDataLoader` static 호출을 대부분 제거: 테스트에서 모킹이 가능하도록 스프링 빈 주입으로 전환
 - 이전 RTP 구현 제거: 새 구조로 전환한 후 남은 레거시 코드 정리
 
 ---
