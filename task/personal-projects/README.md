@@ -5,5 +5,6 @@
 
 | 기간 | 작업 | 문서 |
 | --- | --- | --- |
-| 2026.09–2026.10 | 개인 비서의 문맥·권한·승인 경계와 업무별 MCP 연결 | [개인 AI 비서의 문맥 구성과 도구 승인 경계](fos-assistant-context-approval.md) |
-| 2026.10 | 업무·클라우드 CLI의 구조화된 출력과 실패 계약 | [에이전트가 탐색하고 실패를 판단할 수 있는 CLI](agent-cli-contracts.md) |
+| 2026.09–2026.10 | 개인 비서의 문맥, 권한, 승인 경계와 업무별 MCP 연결 | [개인 AI 비서의 문맥 구성과 도구 승인 경계](fos-assistant-context-approval.md) |
+| 2026.12 | 에이전트의 작업 분담, 독립 리뷰와 모델 추천 | [여러 에이전트에게 개발 작업을 맡기는 스킬 모음](multi-agent-development-skills.md) |
+| 2026.10 | 업무, 클라우드 CLI의 구조화된 출력과 실패 계약 | [에이전트가 탐색하고 실패를 판단할 수 있는 CLI](agent-cli-contracts.md) |
