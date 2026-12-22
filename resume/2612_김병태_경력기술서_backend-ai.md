@@ -37,7 +37,7 @@ Java와 Spring Boot로 운영 서비스를 개발해 온 8년차 백엔드 개�
 
 ### 검증 가능한 문제 해결
 
-- RAG 배치를 11개 Step으로 분리해 실패를 격리하고 중단 지점부터 재시작할 수 있게 했습니다.
+- RAG 배치를 11개 Step(2026년 4월 기준)으로 나눠, 어느 단계에서 실패했는지 확인하고 앞 단계의 색인 결과를 유지하게 했습니다.
 - 문서 변환 결과에 회귀 검증, golden 채점과 표 셀 F1을 적용했습니다.
 - Python 워커의 RSS 증가를 메모리 단편화 문제로 진단하고 OS 메모리 반환 구조로 개선했습니다.
 
@@ -49,9 +49,9 @@ Java와 Spring Boot로 운영 서비스를 개발해 온 8년차 백엔드 개�
 | AI / Data | RAG, LLM workflow, Gemini API, OpenSearch vector search, document parsing, OCR quality evaluation |
 | Frontend | TypeScript, Next.js, React, Svelte, Server Actions, SSE |
 | Storage | MySQL, PostgreSQL, Redis, OpenSearch, Ehcache, Azure Blob Storage |
-| Messaging | RabbitMQ, Apache Kafka, Redis Streams, SQS |
+| Messaging | RabbitMQ, Apache Kafka, Redis Streams |
 | Infra | Kubernetes, Helm, ArgoCD, Docker, NHN Cloud, AWS, Azure, Prometheus, Grafana |
-| Test / Quality | JUnit 5, Testcontainers, spring-batch-test, JaCoCo, SonarQube, golden set, NED, 표 셀 F1 |
+| Test / Quality | JUnit 5, spring-batch-test, golden set, NED, 표 셀 F1 |
 | AI Development | Claude Code, Cursor Rules, agent workflow, LLM code review, reusable skills and CLI |
 
 ## 경력 요약
@@ -128,19 +128,19 @@ Java 25, Spring Boot, MySQL, PostgreSQL, Neo4j, Kafka, MCP, React, Hermes Agent
 - `AsyncItemProcessor`와 `AsyncItemWriter`로 I/O 작업을 병렬화했습니다.
 - `CompositeItemProcessor`로 변경 감지, 데이터 보강, 본문 변환과 임베딩 단계를 조합했습니다.
 - 변경되지 않은 문서는 임베딩을 건너뛰도록 version 비교 필터를 적용했습니다.
-- 커서 기반 Reader와 실행 상태를 연결해 실패 지점부터 재시작할 수 있게 했습니다.
+- 커서 기반 Reader로 다음 페이지를 이어서 조회하고, 잡을 재시작하면 Step 사이의 공유 데이터를 다시 채우게 했습니다.
 - 단일 문서 출처에서 사내 위키의 문서, 댓글, 첨부파일과 다중 스페이스를 포함하는 구조로 확장했습니다.
-- Testcontainers, JaCoCo와 SonarQube로 회귀 검증을 자동화했습니다.
+- 외부 HTTP 호출만 대체하고 실제 Processor와 Writer를 연결한 테스트로 처리 순서와 빈 구성을 확인했습니다.
 
 #### 결과
 
 - 사내 AI 서비스의 RAG 색인 기반을 여러 기여자와 함께 구축했습니다.
-- Step별 실패 격리와 재시작이 가능한 운영 구조를 마련했습니다.
+- 한 Step이 실패해도 앞에서 끝난 색인 결과가 남도록 처리 단계를 나눴습니다.
 - 문서 출처가 늘어나도 메타데이터 Provider를 추가해 확장할 수 있게 했습니다.
 
 #### 기술
 
-Java 21, Spring Boot 3.5, Spring Batch, OpenSearch, MySQL, Testcontainers
+Java 21, Spring Boot 3.5, Spring Batch, OpenSearch, MySQL
 
 자세한 내용은 [RAG 벡터 색인 배치](../task/ai-service-team/rag-vector-search-batch.md)에서 확인할 수 있습니다.
 
@@ -158,7 +158,7 @@ OCR과 문서 변환 결과는 라이브러리나 설정 변경에 따라 쉽게
 - 비대해진 파서를 입력, 적재, 변환과 Markdown 생성 단계로 분해했습니다.
 - 지표, 로그와 조회 API에 중복된 관측 정보를 Grafana 중심으로 정리했습니다.
 - pending 작업과 크기가 고정된 call queue를 구분해 실제 적체 판단 기준을 정립했습니다.
-- 이전 출력과 비교하는 NED 회귀 검증에 사람이 확정한 golden 채점을 추가했습니다.
+- 이전 출력과 비교하는 NED 회귀 검증에 정답지(golden) 채점을 추가했습니다. 정답지는 LLM이 초안을 만들고 사람이 검수하며, 아직 검수하지 않은 것도 있습니다.
 - 표는 전체 텍스트 점수와 분리해 셀 단위 F1으로 평가했습니다.
 - 운영 서버를 사용하던 검증 방식을 일회성 클라우드 인스턴스로 전환했습니다.
 - `gc.collect()` 뒤에도 남는 워커 RSS를 glibc 메모리 단편화 관점에서 진단했습니다.
@@ -216,7 +216,7 @@ Java 21, Spring Boot 3.x, WebClient, Reactor Netty, Python, gRPC, Envoy, Kuberne
 - Next.js 16, TypeScript, PostgreSQL, Prisma와 Gemini를 사용하는 단일 코드베이스를 설계했습니다.
 - 프론트엔드, 백엔드, 데이터베이스와 AI 호출 파이프라인을 End-to-End로 구현했습니다.
 - 모델 품질과 비용을 함께 고려해 pro, flash, lite 순서의 fallback 정책을 설계했습니다.
-- 전역 rate limit 상태를 공유해 제한된 모델에 반복 요청하는 문제를 막았습니다.
+- 한 프로세스 안에서 모델별 호출 제한 상태를 공유해, 제한된 모델에 반복 요청하는 문제를 줄였습니다.
 - 소설 반복 입력은 Gemini Context Caching으로 공유했습니다.
 - 60컷 이미지 생성은 `Promise.allSettled`로 부분 실패를 격리했습니다.
 - continuation 호출에도 원작과 treatment를 다시 주입해 환각을 줄였습니다.
@@ -226,8 +226,8 @@ Java 21, Spring Boot 3.x, WebClient, Reactor Netty, Python, gRPC, Envoy, Kuberne
 
 #### 결과
 
-- 전반 12일 동안 199개 계획과 760개 커밋으로 MVP 범위를 완성했습니다.
-- 후반 12일에는 구조, 관측성, 오류 처리와 통합 테스트를 보강해 운영 단계로 확장했습니다.
+- 2026년 4월 6일부터 17일까지 계획 198개와 본인 커밋 692개(머지 제외)로 MVP 범위를 개발했습니다.
+- 이후 4월 말까지 구조, 관측성, 오류 처리와 통합 테스트를 보강했습니다.
 - 본인은 요구사항, 설계, 계획과 검토를 맡고 에이전트가 구현하는 개발 하네스를 정착시켰습니다.
 - 운영자가 단계별 결과를 검토하고 수정하고 재생성할 수 있는 제품 흐름을 만들었습니다.
 
@@ -282,11 +282,7 @@ Next.js 16, React 19, TypeScript, PostgreSQL, Prisma, Zod, Gemini API
 
 - Java 11, Spring Boot 2.6 기반 서비스를 개발했습니다.
 - 추천, 미션 보상 프로그램을 상태 머신과 비관적 락으로 구현해 중복 지급을 방지했습니다.
-- 다중 서버 정산 워커에서 `SELECT FOR UPDATE`로 작업을 선점하고 중복 정산을 막았습니다.
-- 정적 데이터 캐시 갱신 구간을 `ReentrantReadWriteLock`으로 보호했습니다.
-- 캐시 응답 객체를 재사용해 갱신 중 부분 상태 노출과 불필요한 객체 생성을 줄였습니다.
 - 13개 로케일 다국어 시스템을 프론트엔드부터 백엔드 캐시까지 단독 설계했습니다.
-- 트랜잭션 커밋 이후 이벤트 발행과 실패 기록을 분리하는 후처리 구조를 운영했습니다.
 
 자세한 내용은 [인메모리 캐시 구조](../task/sb-dev-team/cache-architecture.md)에서 확인할 수 있습니다.
 
@@ -297,7 +293,7 @@ Next.js 16, React 19, TypeScript, PostgreSQL, Prisma, Zod, Gemini API
 **역할**: TypeScript와 NestJS로 게임 아이템 거래소와 블록체인 입출금 기능을 개발했습니다.
 
 - Redis Streams의 순서를 이용해 게임 아이템 거래소 체결 엔진을 설계했습니다.
-- Redis 기반 원자적 상태 관리로 동일 주문과 아이템의 동시 진입을 차단했습니다.
+- 서버 한 대를 전제로, Redis 플래그를 확인해 카테고리마다 주문을 한 건씩 차례로 처리했습니다.
 - 유저별 Solana 지갑 발급, 입금 폴링과 출금 흐름을 구현했습니다.
 - 게임 상태를 저장해 브라우저 이탈 후에도 마지막 지점부터 이어서 진행할 수 있게 했습니다.
 
@@ -329,12 +325,12 @@ Next.js 16, React 19, TypeScript, PostgreSQL, Prisma, Zod, Gemini API
 - 협업 시스템의 업무, 위키, 메일과 첨부 기능을 TypeScript CLI로 통합했습니다.
 - 모든 명령에 `--json`과 `--quiet` 계약을 제공해 AI 에이전트가 결과를 파싱할 수 있게 했습니다.
 - 비대화형 실행과 파일 입력을 지원해 자동화 파이프라인에서 재사용할 수 있게 했습니다.
-- LLM 4개 역할을 이용한 PR 코드리뷰를 CI에 연결했습니다.
+- PR이 열리면 AI가 코드를 리뷰하고 지적을 등급별로 남기도록 CI에 연결했습니다.
 - GitHub: https://github.com/jon890/dooray-cli
 
 ### nhncloud-cli
 
-- Compute, VPC, Deploy, Container Registry와 Kubernetes 등 98개 클라우드 명령을 하나의 CLI로 통합했습니다.
+- Compute, VPC, Deploy, Container Registry와 Kubernetes 등의 클라우드 기능을 하나의 CLI로 통합했습니다. 2026년 12월 0.25.0 버전 기준으로 실행 명령은 318개입니다.
 - `commands --json`으로 에이전트가 런타임에 전체 명령 구조를 발견할 수 있게 했습니다.
 - 명령별 JSON 응답과 표준 종료 코드를 정의해 자동 운영의 실패 판단을 일관되게 만들었습니다.
 - GitHub: https://github.com/jon890/nhncloud-cli
