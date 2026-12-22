@@ -16,8 +16,8 @@ Java와 Spring Boot로 운영 서비스를 개발해 온 8년차 백엔드 개�
 
 ### 백엔드 시스템 설계와 운영
 
-- Java 11, 17, 21과 Spring Boot 2.6, 3.x 기반 운영 서비스를 개발했습니다.
-- 추천 보상이 중복 지급되지 않도록 비관적 락을 적용했습니다.
+- **추천 보상 시스템을 백엔드부터 화면까지 처음부터 설계하고 만들었습니다.** 베팅 실적을 포인트로 쌓고, 미션을 달성하면 토큰을 청구하는 흐름입니다. 청구 상태와 비관적 락으로 동시에 청구해도 두 번 지급되지 않게 했습니다.
+- **대량 시뮬레이션의 메모리 부족을 계산 방식을 바꿔 해결했습니다.** 결과를 모두 쌓아 두는 대신 하나씩 받아 평균과 분산을 갱신하게 했고, 이 계산을 여러 게임이 함께 쓰는 코드로 만들었습니다.
 - 기능을 한 번에 교체하기보다 테스트 안전망과 작은 변경을 통해 점진적으로 구조를 개선했습니다.
 
 ### AI 서비스와 지식 기반
@@ -45,7 +45,7 @@ Java와 Spring Boot로 운영 서비스를 개발해 온 8년차 백엔드 개�
 
 | 영역 | 기술과 경험 |
 |---|---|
-| Backend | Java 11, 17, 21, Spring Boot, Spring Batch, JPA, QueryDSL, WebClient, Reactor Netty, NestJS |
+| Backend | Java 11, 17, 21, Spring Boot 2.6, 3.x, Spring Batch, JPA, QueryDSL, WebClient, Reactor Netty, NestJS |
 | AI / Data | RAG, LLM workflow, Gemini API, OpenSearch vector search, document parsing, OCR quality evaluation |
 | Frontend | TypeScript, Next.js, React, Svelte, Server Actions, SSE |
 | Storage | MySQL, PostgreSQL, Redis, OpenSearch, Ehcache, Azure Blob Storage |
@@ -244,20 +244,19 @@ Next.js 16, React 19, TypeScript, PostgreSQL, Prisma, Zod, Gemini API
 **기간**: 2024.06 ~ 2025.11
 
 - Spring Boot 3, Java 17 기반 신규 슬롯 5종 개발에 참여했습니다.
-- 여러 슬롯 구현에서 반복되는 패턴을 확인한 뒤 `BaseSlotService`와 페이 조건 추상화(`SlotPayConditionChecker`)를 도입했습니다.
-- 플레이 모드별 중복 흐름을 템플릿과 핸들러 구조로 통합했습니다.
+- 여러 슬롯에서 반복되는 기본 동작을 기존 공통 클래스(`BaseSlotService`)로 모으고, 페이 조건 검사(`SlotPayConditionChecker`)를 새로 만들었습니다.
+- 일반, 튜토리얼, 치트 플레이에 복사돼 있던 스핀 흐름을 기존 공통 클래스로 모으고, 서로 다른 부분만 핸들러로 나눴습니다.
 - 슬롯별 당첨 계산 규칙은 Decorator와 Strategy 조합으로 확장했습니다.
 - 정적 데이터 갱신 구간을 `StampedLock`으로 보호해 조회 중 NPE를 막았습니다.
-- 백그라운드 결과 캐시 시스템을 여러 슬롯에 적용했습니다.
-- 테스트가 어려운 레거시 코드를 1년 반 동안 작은 변경으로 통합 테스트 가능한 구조로 전환했습니다.
+- 게임 결과를 미리 만들어 두는 캐시에서 슬롯별 생성 조건을 보강하고, 더 만들 개수를 세는 조회에 인덱스를 추가했습니다.
+- 2024년 9월부터 2025년 10월까지 작은 변경을 이어 가며, 테스트가 어려운 레거시 코드를 통합 테스트로 확인할 수 있는 구조로 바꿨습니다.
 
-### 성능과 동시성 문제 해결
+### 성능과 메모리 문제 해결
 
-**기간**: 2025.01 \~ 2025.02, 2025.07 \~ 2025.10
+**기간**: 2025.01 ~ 2025.02
 
 - 가중치 랜덤 선택의 O(n) 누적합 병목을 분석하고 O(1) Alias Method 적용 근거를 정리했습니다.
-- 1억 건 데이터를 메모리에 누적하던 시뮬레이터를 Welford Online Algorithm으로 변경해 공간 복잡도를 O(1)로 줄였습니다.
-- 캐시 생성 충돌은 DB 유니크 키와 예외 처리를 사용해 단순하게 제어했습니다.
+- 시뮬레이터의 분산 계산에 Welford Online Algorithm을 적용해, 1억 건을 돌려도 계산 상태가 늘지 않게 했습니다.
 
 자세한 내용은 다음 문서에서 확인할 수 있습니다.
 
@@ -280,11 +279,12 @@ Next.js 16, React 19, TypeScript, PostgreSQL, Prisma, Zod, Gemini API
 
 **기간**: 2023.01 ~ 2024.03
 
-**역할**: 베팅 플랫폼의 Java 백엔드와 Svelte 화면을 개발하고, 추천 보상과 다국어, 캐시 갱신 기능을 맡았습니다.
+**역할**: 베팅 플랫폼의 Java 백엔드와 Svelte 화면을 개발하고, 추천 보상을 맡고 다국어 처리를 개선했습니다.
 
 - Java 11, Spring Boot 2.6 기반 서비스를 개발했습니다.
-- 추천, 미션 보상 프로그램을 상태 머신과 비관적 락으로 구현해 중복 지급을 방지했습니다.
-- 13개 로케일 다국어 시스템을 프론트엔드부터 백엔드 캐시까지 단독 설계했습니다.
+- 추천 보상에서는 지갑 서명이 끝난 청구만 완료로 처리하고, 유저별로 나뉜 DB에서 포인트를 적립했습니다.
+- 13개 로케일 다국어 기능에서 화면의 언어 처리 코드를 개선하고, 요청마다 새로 만들던 응답 객체를 캐시에서 재사용하게 했습니다.
+- 언어 캐시의 갱신과 조회에 락을 적용해, 갱신 중인 값이 응답되지 않게 했습니다.
 
 자세한 내용은 [인메모리 캐시 구조](../task/sb-dev-team/cache-architecture.md)에서 확인할 수 있습니다.
 
