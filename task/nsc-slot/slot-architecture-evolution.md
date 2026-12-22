@@ -8,7 +8,7 @@ tags: [tasks]
 
 슬롯팀에 합류해 첫 슬롯([Slot 21: 클러스터, 텀블링, 머지](./slot-21-cluster-tumbling-merge.md))을 맡으면서 마주친 코드베이스는 테스트를 붙이기가 매우 어려운 상태였다. 작은 단위로 TDD 형태로 접근해보려 했지만, 로직이 강결합되어 있고 스프링 컴포넌트를 static으로 호출하는 구조가 도처에 깔려 있어 곧 벽에 부딪혔다.
 
-전체 구조를 한 번에 바꾸기 어려워 작은 영역부터 1년 반에 걸쳐 정리했다. 작은 PR을 누적하는 과정에서 먼저 적용한 구조의 한계가 드러나기도 했고, 아직 해결하지 못한 문제도 남아 있다.
+전체 구조를 한 번에 바꾸기 어려워 2024년 9월부터 2025년 10월까지 작은 영역부터 정리했다. 작은 PR을 누적하는 과정에서 먼저 적용한 구조의 한계가 드러나기도 했고, 아직 해결하지 못한 문제도 남아 있다.
 
 ---
 
@@ -51,7 +51,7 @@ NormalPlayService                TutorialPlayService              CheatPlayServi
 
 ### After: SpinOperationHandler, AbstractPlayService
 
-템플릿 메서드 패턴으로 **공통 흐름을 AbstractPlayService로 올리고, 각 PlayService가 특수 동작만 hook으로 주입**하게 바꿨다.
+세 서비스가 상속하던 `AbstractPlayService`는 이미 있었지만, 스핀 처리 순서는 서비스마다 복사돼 있었다. 템플릿 메서드 패턴으로 **공통 흐름을 이 클래스로 끌어올리고, 각 PlayService가 특수 동작만 hook으로 주입**하게 바꿨다.
 
 ```
 AbstractPlayService (공통 흐름)
@@ -70,7 +70,7 @@ AbstractPlayService (공통 흐름)
    각각 SpinOperationHandler 구현체를 제공. 필요한 hook만 오버라이드
 ```
 
-`SpinOperationHandler` 인터페이스 자체는 9개 메서드: 대부분 default 구현을 제공하고, 각 PlayService는 자기한테 필요한 것만 오버라이드한다. 예를 들어 Tutorial은 `makeSpinResult` hook을 덮어 "시나리오 결과"를 반환하도록, Cheat는 `prepareSpinResultParameter`를 덮어 치트 플래그를 삽입한다.
+`SpinOperationHandler` 인터페이스는 메서드 7개로 시작했고, 이후 11개가 됐다(2025년 11월 기준). 그중 6개는 default 구현이 있어 각 PlayService가 필요한 것만 오버라이드한다. 위 그림은 그 가운데 주요 메서드만 보인다. 예를 들어 Tutorial은 `makeSpinResult` hook을 덮어 "시나리오 결과"를 반환하도록, Cheat는 `prepareSpinResultParameter`를 덮어 치트 플래그를 삽입한다.
 
 ```java
 // 개념 설명용 의사코드: 실제 인터페이스 일부
@@ -82,11 +82,11 @@ public interface SpinOperationHandler {
     default SpinResult makeSpinResult(SlotService slotService, SpinResultParameter param) {
         return slotService.makeSpinResult(param);   // 기본은 그냥 위임
     }
-    // ... 9개 hook
+    // ... 나머지 메서드
 }
 ```
 
-변경량은 +490 / -437. 새 파일이 생긴 게 아니라 **공통 흐름을 끌어올린 만큼 각 PlayService에서 같은 양이 빠진 것**이다.
+변경량은 +490 / -437. 새 파일은 핸들러 인터페이스와 응답 변환 유틸뿐이고, **공통 흐름을 끌어올린 만큼 각 PlayService에서 같은 양이 빠진 것**이다.
 
 **얻은 것**: 세 PlayService의 흐름이 한 곳에서 읽힌다. 새 분기가 필요하면 hook 하나만 오버라이드한다. 리뷰어가 "세 곳에 반영됐나"를 체크할 필요가 없어졌다.
 
@@ -101,11 +101,11 @@ public interface SpinOperationHandler {
 | 시점 | PR | 푼 영역 |
 |---|---|---|
 | 2024.10 | #5560 | 유효성 검증을 `SpinValidator` 컴포넌트로 분리 (첫 컴포넌트 추출) |
-| 2025.04 | #6041 | `ThreadLocalRandom`을 `Random` 컴포넌트로 추상화 |
-| 2025.07 | #7320 | `AbstractPlayService`의 응답 변환 로직을 `ResponseMapper` 유틸로 분리 |
-| 2025.08 | **#7338** | **`SlotStaticDataLoader.getSlotProduct()` static 메서드 제거 → 빈 주입으로 전환** |
-| 2025.08 | #7483 | `StaticDataLoader.refreshAll()` 중 NPE 현상 방지 (`StampedLock` 도입) |
-| 2025.08 | #7491 | Alias 테이블 init/refresh 시 `IN` 절로 일괄 조회 |
+| 2025.01 | #6041 | `ThreadLocalRandom`을 `Random` 컴포넌트로 추상화 |
+| 2025.09 | #7320 | `AbstractPlayService`의 응답 변환 로직을 `ResponseMapper` 유틸로 분리 |
+| 2025.09 | **#7338** | **테스트의 `SlotStaticDataLoader` static 호출을 69곳에서 4곳으로 줄이고 빈 주입으로 전환** |
+| 2025.09 | #7483 | `StaticDataLoader.refreshAll()` 중 NPE 현상 방지 (`StampedLock` 도입) |
+| 2025.09 | #7491 | Alias 테이블 init/refresh 시 `IN` 절로 일괄 조회 |
 | 2025.09 | #7513 | `SlotService` 인터페이스의 default 구현을 `BaseSlotService` 추상 클래스로 이동 |
 | 2025.10 | #7619 | `JackpotService`가 `SlotStaticLoader`를 **주입받아** 사용하도록 변경 |
 
@@ -113,11 +113,11 @@ public interface SpinOperationHandler {
 
 가장 강결합이 심했던 `SlotStaticDataLoader`의 변화가 이 중 핵심이다.
 
-1. **#5425**(2024.10): 애플리케이션 기동 전에 로더가 수행되도록 순서만 정리. **static 호출 구조는 그대로** 유지. 당시엔 근본 문제를 건드릴 여유가 없었다.
-2. **#7338**(2025.8): static 메서드를 빈 메서드로 전환. 이 PR이 static 해체의 실질적 시작점. 같은 PR에서 테스트 정리도 함께 했다. static일 때는 Mock이 안 됐지만 빈이 되자 `@Autowired`로 주입받아 테스트에서 행동을 대체할 수 있게 됐다.
-3. **#7483**(2025.8): 빈 전환 후 드러난 새 문제. `refreshAll()` 중 `clear + 재로드` 도중 다른 스레드가 조회하면 NPE가 났다. `StampedLock`으로 리로드 구간을 보호(상세는 [슬롯 엔진 추상화](./slot-engine-abstraction.md)).
-4. **#7491**(2025.8): Alias 테이블을 게임별로 쿼리하던 걸 `IN` 절로 일괄화. 빈으로 전환하면서 호출 경로가 명확해지자 최적화 포인트도 보였다.
-5. **#7619**(2025.10): 마지막 남은 `JackpotService`까지 `SlotStaticLoader` 주입으로 전환. **이 시점에서 프로덕션 코드 기준 `SlotStaticDataLoader.<static>` 호출이 사라졌다.**
+1. **#5425**(2024.09): 애플리케이션 기동 전에 로더가 수행되도록 순서만 정리. **static 호출 구조는 그대로** 유지. 당시엔 근본 문제를 건드릴 여유가 없었다.
+2. **#7338**(2025.09): 테스트에서 static 메서드를 직접 부르던 곳을 빈 주입으로 바꿨다. 테스트의 static 호출이 69곳에서 4곳으로 줄었고, `@Autowired`로 주입받아 테스트에서 행동을 대체할 수 있게 됐다. 이 PR에서 운영 코드의 호출 23곳은 바뀌지 않았다.
+3. **#7483**(2025.09): 갱신 중 조회 문제. `refreshAll()` 중 `clear + 재로드` 도중 다른 스레드가 조회하면 NPE가 났다. `StampedLock`으로 리로드 구간을 보호(상세는 [슬롯 엔진 추상화](./slot-engine-abstraction.md)).
+4. **#7491**(2025.09): Alias 테이블을 게임별로 쿼리하던 걸 `IN` 절로 일괄화. 빈으로 전환하면서 호출 경로가 명확해지자 최적화 포인트도 보였다.
+5. **#7619**(2025.10): `JackpotService`를 `SlotStaticLoader` 주입으로 전환. 운영 코드의 `SlotStaticDataLoader.<static>` 호출은 13곳에서 9곳으로 줄었다. 시나리오 조회, 일부 슬롯과 공통 클래스에는 아직 남아 있다.
 
 static 호출을 하나씩 주입 방식으로 바꾸자 다음 의존 관계가 드러났다. 빈 전환 뒤에는 갱신 중 읽기 문제도 나타나 락을 추가해야 했다. 각 PR에서 한 경계와 그에 따라 드러난 문제를 처리하는 방식으로 범위를 관리했다.
 
@@ -137,7 +137,7 @@ static 호출을 하나씩 주입 방식으로 바꾸자 다음 의존 관계가
 
 `SpinResultParameter`는 436줄이다. 안에는 잭팟 관련 필드처럼 **잭팟을 쓰지 않는 슬롯에는 불필요한 필드**도 포함되어 있다. 모든 슬롯의 스핀 요청이 같은 객체를 통과하니, 잭팟 없는 슬롯도 잭팟 필드를 끼고 흘러간다.
 
-이걸 쪼개려면 `makeSpinResult(SpinResultParameter)` 시그니처를 건드려야 하는데, 이 메서드가 **서비스·템플릿·hook·테스트**의 거의 모든 경로를 통과한다. 시그니처 변경이 도미노로 번지면서 PR 하나로 끝낼 수 없는 규모가 된다. **쪼개기 이득 대비 전파 비용이 너무 커서 배제**했다. 지금도 이 판단이 옳았다고 생각하지만, "언젠가는 풀어야 할 부채"로 남겨뒀다.
+이걸 쪼개려면 `makeSpinResult(SpinResultParameter)` 시그니처를 건드려야 하는데, 이 메서드가 **서비스, 템플릿, hook, 테스트**의 거의 모든 경로를 통과한다. 시그니처 변경이 도미노로 번지면서 PR 하나로 끝낼 수 없는 규모가 된다. **쪼개기 이득 대비 전파 비용이 너무 커서 배제**했다. 지금도 이 판단이 옳았다고 생각하지만, "언젠가는 풀어야 할 부채"로 남겨뒀다.
 
 ---
 
@@ -155,7 +155,7 @@ static 호출을 하나씩 주입 방식으로 바꾸자 다음 의존 관계가
 
 ## 지금 보면
 
-이 영역은 큰 PR 하나로 끝내기 어려웠다. 팀 일정 안에서 코드를 수정할 때마다 주변 구조도 함께 개선하는 방식으로 진행했다. 1년에 걸쳐 누적한 작은 PR을 통해 static 호출을 빈 주입으로 바꾸고 통합 테스트 기반을 만들었다.
+이 영역은 큰 PR 하나로 끝내기 어려웠다. 팀 일정 안에서 코드를 수정할 때마다 주변 구조도 함께 개선하는 방식으로 진행했다. 1년 남짓 누적한 작은 PR로 테스트의 static 호출을 대부분 빈 주입으로 바꾸고 통합 테스트 기반을 만들었다. 운영 코드에는 static 호출이 9곳 남아 있다(2025년 11월 기준).
 
 다르게 갔으면 좋았을 것:
 - **네이밍 재정립을 조금 더 일찍** 시도했어야 한다. 시그니처 전파를 무서워하지 말고, 이름만 바꾸는 PR을 한 번 올리고 리뷰어들과 합의했다면 지금도 남은 혼동을 줄일 수 있었다.
