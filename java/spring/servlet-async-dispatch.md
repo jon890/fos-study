@@ -1,6 +1,7 @@
 ---
 thumbnail: ./images/servlet-async-dispatch-thumbnail.jpg
 tags: [study]
+description: "Mono를 반환하면 preHandle이 두 번 돌아 요청 ID가 갈리고 응답 래퍼의 instanceof 검사가 실패한다. 소스와 실험으로 원인을 확인하고 고친다."
 ---
 
 # 서블릿 async 재디스패치에서 preHandle이 두 번 돌고 응답 객체가 바뀌는 이유

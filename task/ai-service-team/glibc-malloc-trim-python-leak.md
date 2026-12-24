@@ -2,6 +2,7 @@
 tags: [tasks]
 series: "Document Parser 구축·운영"
 seriesOrder: 5
+description: "문서 파서 워커의 RSS 증가에 malloc_trim 을 적용하고 워커당 처리 건수를 100으로 높인 운영 결과와, 비교군이 없어 효과를 하나로 단정할 수 없는 한계를 기록했다."
 ---
 
 # Python 서버 RSS가 줄지 않을 때 malloc_trim을 적용한 과정

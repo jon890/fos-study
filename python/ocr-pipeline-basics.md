@@ -2,6 +2,7 @@
 tags: [study]
 series: "AI 서빙 인프라: GPU부터 문서 파싱까지"
 seriesOrder: 7
+description: "OCR 을 레이아웃 검출, 글자 인식, 후처리 3단계로 나눠 자바 ETL 에 빗대 설명하고, 클라우드 OCR API 를 직렬 호출할 때 생기는 지연 문제를 짚는다."
 ---
 
 # OCR 동작 원리: Layout · Text · Post-process 3단계

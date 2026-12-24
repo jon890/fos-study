@@ -2,6 +2,7 @@
 tags: [study]
 series: "GPU 로 LLM 서빙하기"
 seriesOrder: 3
+description: "30GB GPU 이미지를 줄이며 드라이버와 CUDA 런타임의 호환 조건을 확인하고, 레지스트리 API로 레이어를 분석해 CUDA 라이브러리 삼중 중복을 찾는다."
 ---
 
 # GPU 컨테이너의 CUDA 버전 호환성: nvidia-smi부터 이미지 다이어트까지

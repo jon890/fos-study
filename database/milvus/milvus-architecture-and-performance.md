@@ -1,6 +1,7 @@
 ---
 categories: [AI]
 tags: [study]
+description: "Milvus의 분리형 아키텍처와 인덱스를 정리하고, 로컬에서 한국어 토큰과 dense 검색 결과를 OpenSearch와 비교해 수천만 벡터 규모의 선택 기준을 잡는다."
 ---
 
 # Milvus 벡터 데이터베이스 입문: 아키텍처와 동작, 그리고 실무 규모에서의 성능

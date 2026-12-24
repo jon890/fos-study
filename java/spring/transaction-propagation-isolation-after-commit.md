@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "전파 옵션, InnoDB 격리수준, AFTER_COMMIT, Outbox를 커밋 전후에 무엇을 둘지라는 기준으로 묶고 잘못된 코드와 고친 코드를 대비한다."
 ---
 
 # Spring 트랜잭션 전파·격리수준·AFTER_COMMIT 실전 정리: Outbox까지 이어지는 한 덩어리

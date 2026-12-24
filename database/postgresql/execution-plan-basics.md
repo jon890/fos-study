@@ -2,6 +2,7 @@
 series: "PostgreSQL 실행 계획 읽기"
 seriesOrder: 1
 tags: [study]
+description: "PostgreSQL 실행 계획의 스캔, 조인, 정렬, 통계를 40만 행 예제로 직접 돌려 보며 상관 칼럼 때문에 행 추정이 39행과 2,016행으로 어긋나는 사례까지 확인한다."
 ---
 
 # PostgreSQL 실행 계획 기초: 쿼리가 실행되는 순서부터 스캔, 조인, 통계까지

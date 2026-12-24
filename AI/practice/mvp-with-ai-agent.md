@@ -1,6 +1,7 @@
 ---
 thumbnail: ./images/mvp-with-ai-agent-thumbnail.jpg
 tags: [study, insights]
+description: "CLI 도구의 MVP를 에이전트와 만든 과정을 실제 대화로 보여 준다. 역할 부여, 반복 질문, 문서 정제를 거쳐 8개 Phase를 약 25분에 자율 구현한 방법이다."
 ---
 
 # AI 에이전트와 함께 MVP 만들기: dooray-cli 사례

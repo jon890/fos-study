@@ -1,5 +1,6 @@
 ---
 tags: [study, insights]
+description: "PR 자동 AI 리뷰를 운영하며 겪은 댓글 중복, 봇 재호출, 더미 댓글 문제를 바탕으로 실행 제어와 프롬프트 분리, 게시 방식, 단일 리뷰어 선택 기준을 정한다."
 ---
 
 # GitHub Actions 로 PR 마다 AI 코드 리뷰를 자동으로 돌리는 워크플로 설계

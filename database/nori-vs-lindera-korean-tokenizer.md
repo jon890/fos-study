@@ -1,6 +1,7 @@
 ---
 categories: [database]
 tags: [심화, study]
+description: "OpenSearch에서 Milvus로 옮길 때 nori 튜닝을 lindera로 재현할 수 있는지 비교한다. 사용자 사전과 복합명사 분해 모드가 막히는 점을 확인한다."
 ---
 
 # 한국어 형태소 분석기 Nori vs Lindera: OpenSearch에서 Milvus로 갈 때 어휘 검색은 유지되나

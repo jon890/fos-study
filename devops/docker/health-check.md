@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "Dockerfile HEALTHCHECK의 종료 코드 판정과 healthy, unhealthy 상태 전이, docker inspect 로그 확인, compose depends_on 순서 제어를 설명한다."
 ---
 
 # Dockerfile의 HeatlCheck

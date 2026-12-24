@@ -2,6 +2,7 @@
 series: "PostgreSQL 실행 계획 읽기"
 seriesOrder: 3
 tags: [study]
+description: "LATERAL 최신 한 건, 배열 unnest, 연속 구간 찾기의 실행 계획을 돌려 보고 탐색 하한이 없으면 데이터 없는 키에서 모든 청크를 뒤지는 것을 확인한다."
 ---
 
 # PostgreSQL 쿼리 패턴과 실행 계획: LATERAL 최신 한 건, unnest와 Inner Unique, gaps and islands

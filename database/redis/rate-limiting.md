@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "Redis로 요청 제한을 구현하는 고정 윈도우, 슬라이딩 윈도우, 토큰 버킷 방식을 비교하고 윈도우 경계에서 두 배가 통과하는 문제와 원자성 처리를 설명한다."
 ---
 
 # Redis Rate Limiting (요청 제한)

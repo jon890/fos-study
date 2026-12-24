@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "SIGTERM 처리 원칙을 Spring Boot와 Python gRPC에 적용하고, 종료 유예가 30초로 고정된 환경에서 preStop을 3초로 줄여 처리 중 요청에 24초를 준 예산 배분을 다룬다."
 ---
 
 # Graceful Shutdown

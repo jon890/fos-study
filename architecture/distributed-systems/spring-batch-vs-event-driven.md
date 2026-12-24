@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "Spring Batch와 이벤트 기반 처리를 트리거, 처리 단위, 실패 처리, 순서 보장으로 비교하고 누적 결과는 배치, 즉각 반응은 이벤트로 가르는 기준을 정한다."
 ---
 
 # Spring Batch와 Event-Driven의 선택 기준

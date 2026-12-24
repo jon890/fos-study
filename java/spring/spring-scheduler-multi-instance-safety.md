@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "인스턴스를 늘리면 @Scheduled 작업이 중복 실행되는 이유를 설명하고 ShedLock, Redis 락, 리더 선출, 외부 스케줄러의 선택 기준을 비교한다."
 ---
 
 # Spring 스케줄러 다중 인스턴스 안전성: @Scheduled가 N번 도는 문제와 해결

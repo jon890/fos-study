@@ -1,6 +1,7 @@
 ---
 thumbnail: ./images/alias-method-weighted-random-thumbnail.jpg
 tags: [study, insights]
+description: "가중치 랜덤 추출에 Alias Method를 고를 조건과 확률, alias 배열을 만드는 과정을 가중치 1, 3, 2 예시로 설명하고 구조와 분포를 검증하는 법을 정한다."
 ---
 
 # Alias Method: 가중치 랜덤 선택을 전처리 O(n), 추출 O(1)로 바꾸기

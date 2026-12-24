@@ -2,6 +2,7 @@
 categories: [database]
 tags: [심화, study]
 thumbnail: ./images/05-hybrid-retrieval-thumbnail.jpg
+description: "벡터, 전문, 그래프 탐색의 역할을 나누고, Neo4j의 하이브리드 검색기가 사전 필터를 지원하지 않아 문서 권한은 검색 공간에서 막아야 함을 짚는다."
 ---
 
 # 벡터·전문·그래프 탐색을 결합한 하이브리드 검색

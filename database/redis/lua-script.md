@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "잭팟 당첨 처리에서 Hash 필드의 조회와 초기화 사이에 누적액이 유실되는 문제를 Lua 스크립트로 막고, 시뮬레이터는 AtomicReference로 대체한 구조를 다룬다."
 ---
 
 # Redis Hash와 Lua 스크립트로 잭팟 누적 구현하기

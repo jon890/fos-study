@@ -1,6 +1,7 @@
 ---
 tags: [SSH, 보안, 배포, study]
 categories: [devops]
+description: "배포 키를 restrict와 command 옵션으로 제한하는 방법을 다루고, 로컬 sshd에서 포트 포워딩, 허용 목록 우회, scp 차단 여부를 직접 확인한다."
 ---
 
 # SSH forced command 로 배포 키가 실행할 수 있는 명령 제한하기

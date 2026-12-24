@@ -1,6 +1,7 @@
 ---
 thumbnail: ./images/harness-engineering-practice-thumbnail.jpg
 tags: [study, insights]
+description: "작업 누락과 문서 불일치를 겪으며 계획 검토와 문서 검증 에이전트를 둔 4인 팀 파이프라인을 만든 과정, 실제로 잡아낸 오류, 역할별 모델 선택 이유를 기록한다."
 ---
 
 # 하네스 엔지니어링 실전: 4인 에이전트 팀으로 코딩 파이프라인 구축하기

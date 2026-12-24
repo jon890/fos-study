@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "MySQL EXPLAIN의 type, rows, Extra를 읽는 법과 EXPLAIN ANALYZE 출력 해석, 인덱스 추가 전후와 JPA N+1 및 JOIN FETCH의 실행 계획 비교를 설명한다."
 ---
 
 # MySQL EXPLAIN / EXPLAIN ANALYZE 완전 정복: 실행 계획 읽기부터 Aurora 인터뷰 대비까지

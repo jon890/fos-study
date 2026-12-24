@@ -1,6 +1,7 @@
 ---
 categories: [database]
 tags: [심화, study]
+description: "Lucene 세그먼트마다 HNSW 그래프가 하나씩 생기는 구조로 OpenSearch kNN 지연과 force merge 효과를 설명하고 운영 인덱스의 세그먼트를 실측한다."
 ---
 
 # Lucene 세그먼트 구조와 그 위에서 kNN이 동작하는 방식

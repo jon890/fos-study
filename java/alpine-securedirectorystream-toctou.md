@@ -1,6 +1,7 @@
 ---
 tags: [Java, NIO, 보안, Alpine, study]
 categories: [linux, devops]
+description: "Alpine의 JDK 21에서 SecureDirectoryStream이 나오지 않는 원인을 musl의 openat64 별칭 제거로 추적하고, 링크 바꿔치기를 10만 번씩 재현해 선택지를 비교한다."
 ---
 
 # Alpine 이미지의 Java 에서 링크 바꿔치기(TOCTOU)를 막지 못하는 이유

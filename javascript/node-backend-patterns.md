@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "Node 스트림의 백프레셔와 pipeline으로 대용량 파일을 처리하는 방법을 설명하고, 결제에서 멱등성 키와 분산 락의 역할을 나눠 비교한다."
 ---
 
 # Node 백엔드 운영 패턴: Streams 백프레셔, pipe/pipeline, 멱등성 vs 분산 락

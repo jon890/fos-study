@@ -3,6 +3,7 @@ series: "AI 서빙 인프라: GPU부터 문서 파싱까지"
 seriesOrder: 9
 thumbnail: ./images/storm-parse-thumbnail.jpg
 tags: [study]
+description: "문서 파싱이 RAG 품질에 주는 영향과, 마크다운 초벌 변환 뒤 VLM이 원본 이미지와 대조해 자연어로 바꾸는 STORM Parse의 2단계 방식을 소개한다."
 ---
 
 # STORM Parse

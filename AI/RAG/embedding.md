@@ -2,6 +2,7 @@
 categories: [database]
 thumbnail: ./images/embedding-thumbnail.jpg
 tags: [study]
+description: "텍스트 임베딩의 뜻, 대조 학습과 차원 축소, 모델 선택 기준, 질문마다 임베딩을 계산할 때 드는 API 비용과 줄이는 방법을 설명한다."
 ---
 
 # Embedding(임베딩)

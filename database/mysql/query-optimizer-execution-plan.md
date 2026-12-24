@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "MySQL 옵티마이저의 비용 추정, 조인 순서와 알고리즘 선택, semi-join 전략을 설명하고 optimizer_trace로 버려진 계획을 확인하는 방법을 보인다."
 ---
 
 # MySQL 옵티마이저와 실행 계획 생성: 비용 모델·통계·optimizer_trace 실전 가이드

@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "InnoDB의 Gap Lock과 Next-Key Lock이 어느 인덱스 구간을 잠그는지 조건별로 그리고, Insert Intention과의 충돌, 격리 수준 차이, 재현 실습을 다룬다."
 ---
 
 # InnoDB Gap Lock & Next-Key Lock 심층 분석: 구간 의미론부터 실무 디버깅까지

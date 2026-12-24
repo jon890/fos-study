@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "DB 커밋과 메시지 발행의 이중 쓰기 문제를 Outbox와 Inbox 테이블로 푸는 법을 설명하고, 트랜잭션 경계, 순서 보장, 재발행, 모니터링 지표를 정한다."
 ---
 
 # Outbox / Inbox Pattern 심화: 분산 메시징의 정합성 문제를 DB 트랜잭션으로 풀어내기

@@ -2,6 +2,7 @@
 tags: ["Model Router", "LLM 서빙", "KV cache", study]
 series: "GPU 로 LLM 서빙하기"
 seriesOrder: 15
+description: "prefix aware와 KV cache aware 라우팅의 판단 차이, session affinity의 한계, 인스턴스 증감 때 적중이 무너지는 이유, 적중률을 구하는 식을 설명한다."
 ---
 
 # 캐시를 보고 인스턴스를 고른다

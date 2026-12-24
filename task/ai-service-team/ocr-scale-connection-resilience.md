@@ -1,5 +1,6 @@
 ---
 tags: [tasks]
+description: "OCR 오토스케일 때 나던 503 과 PrematureClose 를 모델 서버의 기동, 종료 순서와 30초 유예 배분, 호출자의 커넥션 수명, 2초 연결 제한, 재시도 기준으로 막았다."
 ---
 
 # OCR 오토스케일 전환의 connection 에러를 양쪽에서 막기

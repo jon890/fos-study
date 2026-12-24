@@ -1,5 +1,6 @@
 ---
 tags: [tasks, insights]
+description: "Confluence 페이지, 댓글, 첨부를 OpenSearch 에 벡터 색인하는 Spring Batch 를 만들며 Step 간 데이터 보관 위치, 버전 비교, 삭제 반영, 빈 충돌을 어떻게 정했는지 적었다."
 ---
 
 # Confluence 문서를 OpenSearch에 벡터 색인하기: Spring Batch 파이프라인 설계기

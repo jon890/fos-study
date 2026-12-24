@@ -1,5 +1,6 @@
 ---
 tags: [study, insights]
+description: "ADR처럼 파일 끝에 항목이 쌓이는 문서의 머지 충돌을 항목별 파일과 INDEX로 나눠 줄이고, 남는 INDEX 충돌을 merge=union으로 합친 재현 결과와 검증 방법을 적는다."
 ---
 
 # 끝에 계속 쌓이는 문서의 머지 충돌은 항목마다 파일을 나눠 없앤다

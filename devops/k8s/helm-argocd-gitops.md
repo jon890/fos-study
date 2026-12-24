@@ -3,6 +3,7 @@ series: "백엔드 개발자를 위한 쿠버네티스 기본기"
 seriesOrder: 8
 thumbnail: ./images/helm-argocd-gitops-thumbnail.jpg
 tags: [study]
+description: "Helm 차트와 ArgoCD Application의 역할, 새 컴포넌트 추가 순서를 정리하고, app-of-apps에서 상위를 먼저 sync하지 않아 옛 정의가 Synced로 보인 경험을 다룬다."
 ---
 
 # Helm과 ArgoCD로 GitOps 하기: chart, Application, 그리고 새 컴포넌트 추가 흐름

@@ -2,6 +2,7 @@
 tags: ["Model Router", "LiteLLM", "LLM 서빙", study]
 series: "GPU 로 LLM 서빙하기"
 seriesOrder: 17
+description: "LiteLLM proxy의 라우팅 전략, 오류 종류별 fallback 키, cooldown, 예산 계층을 공식 문서로 정리하고 문서마다 다른 cooldown_time 예시값을 짚는다."
 ---
 
 # LiteLLM 로 라우팅 정책을 설정하는 방법

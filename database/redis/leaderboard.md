@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "Redis Sorted Set으로 기간별, 카테고리별 랭킹을 만드는 키 설계와 동점자를 타임스탬프로 정렬하는 방법, 상위 항목만 남기는 관리법을 설명한다."
 ---
 
 # Redis 실시간 랭킹 (Leaderboard)

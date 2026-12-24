@@ -2,6 +2,7 @@
 tags: [study]
 series: "자바 백엔드 개발자를 위한 Python 입문"
 seriesOrder: 2
+description: "venv, pip, uv, pyproject.toml을 Maven과 비교하고, Mac 셋업 중 깨진 venv 심볼릭 링크와 uv venv에 pip가 없어 난 오류를 해결한 방법을 남긴다."
 ---
 
 # Python 의존성 관리: Java Maven/Gradle 사용자가 만나는 첫 충격

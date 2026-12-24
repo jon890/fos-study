@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "Event Sourcing과 CQRS가 서로 독립된 패턴임을 설명하고, 스냅샷, projection, 이벤트 스키마 진화 같은 함정과 도입을 정당화하는 조건을 정한다."
 ---
 
 # Event Sourcing과 CQRS: 상태가 아니라 변화를 저장한다는 발상

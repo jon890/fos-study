@@ -2,6 +2,7 @@
 tags: [tasks]
 series: "Document Parser 구축·운영"
 seriesOrder: 1
+description: "PDF 와 오피스 문서를 Markdown 으로 바꾸는 서비스를 맡아 워커 병렬화, 관측 지표, 두 층의 품질 검증, 시간당 약 1.4GB 늘던 RSS 대응을 진행한 전체 기록이다."
 ---
 
 # Document Parser 운영과 개선

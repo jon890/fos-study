@@ -2,6 +2,7 @@
 tags: [study]
 series: "자바 백엔드 개발자를 위한 Python 입문"
 seriesOrder: 5
+description: "Python async/await를 자바 비동기 모델과 비교하고, async 핸들러 안의 동기 requests 호출이 이벤트 루프를 막던 코드와 회피법 세 가지를 다룬다."
 ---
 
 # Python async/await: CompletableFuture·Reactor 와 다른 점, 그리고 blocking I/O 함정

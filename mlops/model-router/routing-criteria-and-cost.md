@@ -2,6 +2,7 @@
 tags: ["Model Router", "LLM 서빙", "라우팅", study]
 series: "GPU 로 LLM 서빙하기"
 seriesOrder: 13
+description: "규칙, 임베딩, 분류 모델, 계단식 라우팅을 공개 벤치마크의 판단 지연과 함께 비교하고 신뢰도 신호와 라우터 평가 지표를 설명한다."
 ---
 
 # 어느 모델로 보낼지 무엇으로 정하는가

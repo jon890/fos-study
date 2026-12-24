@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "Docker의 이미지, 컨테이너, Dockerfile, 데몬, 레지스트리, 레이어 저장 구조와 bridge, host, none 네트워크를 쿠버네티스 학습 전 기본 개념으로 요약한다."
 ---
 
 # Docker 기본기 학습

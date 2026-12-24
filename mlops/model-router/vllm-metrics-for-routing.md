@@ -2,6 +2,7 @@
 tags: ["Model Router", "vLLM", "관측", study]
 series: "GPU 로 LLM 서빙하기"
 seriesOrder: 18
+description: "vLLM 지표를 라우팅 판단용 gauge와 사후 진단용 histogram, counter로 나누고 지표 이름 변경, 처리량 진단 순서, 선점 기준을 설명한다."
 ---
 
 # vLLM 지표를 라우팅 판단에 쓰는 방법

@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "OpenSearch에서 색인한 문서가 refresh를 거쳐야 검색되는 과정을 설명하고 대량 색인과 검색 위주 인덱스에서 refresh_interval을 정하는 방법을 정리한다."
 ---
 
 # Refresh Interval

@@ -2,6 +2,7 @@
 tags: [study]
 series: "GPU 로 LLM 서빙하기"
 seriesOrder: 1
+description: "자바 백엔드 개발자를 위해 CUDA, VRAM, GPU OOM, nvidia-smi를 JVM 개념에 빗대고 이름이 같은 NVIDIA MPS와 Apple MPS를 구분한다."
 ---
 
 # GPU·CUDA·MPS 기초: 자바 백엔드 개발자가 처음 만나는 그림

@@ -1,6 +1,7 @@
 ---
 thumbnail: ./images/welford-online-algorithm-thumbnail.jpg
 tags: [study, insights]
+description: "값을 쌓지 않고 count, mean, m2만으로 평균과 분산을 갱신하는 Welford 방식의 갱신식과 병렬 병합식, 수치 한계, 검증 방법을 설명한다."
 ---
 
 # Welford's Online Algorithm: 값을 저장하지 않고 평균과 분산 계산하기

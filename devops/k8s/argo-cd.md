@@ -2,6 +2,7 @@
 tags: [입문, study]
 series: "백엔드 개발자를 위한 쿠버네티스 기본기"
 seriesOrder: 7
+description: "Argo CD를 git까지 확장한 reconcile 컨트롤러로 설명하고 Repository Server 렌더, Application, Sync Wave와 OutOfSync, HPA 충돌 같은 운영 주의점을 다룬다."
 ---
 
 # Argo CD: git 을 정답으로 삼는 배포 컨트롤러

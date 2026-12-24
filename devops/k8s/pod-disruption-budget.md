@@ -1,5 +1,6 @@
 ---
 tags: [심화, study]
+description: "노드 업그레이드 중 GPU 추론 서버가 전면 중단된 뒤, 파드가 1개일 때 minAvailable과 maxUnavailable이 반대로 동작함을 계산해 maxUnavailable 1을 고른다."
 ---
 
 # 파드가 1개면 minAvailable 이 노드 교체를 막는다

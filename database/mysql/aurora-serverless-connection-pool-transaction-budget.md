@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "Aurora Serverless에서 ACU 확장이 트래픽보다 늦다는 점을 전제로, 커넥션 풀 크기와 트랜잭션 점유 시간, 외부 호출 분리를 함께 설계하는 방법을 다룬다."
 ---
 
 # Aurora Serverless 환경의 커넥션 풀과 트랜잭션 예산 설계

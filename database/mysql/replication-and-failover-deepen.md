@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "MySQL과 Aurora 페일오버를 감지, 차단, 승격, 트래픽 전환 단계로 나눠 split-brain, errant transaction, 중복 결제 위험과 대응을 설명한다."
 ---
 
 # MySQL 복제와 페일오버 심화: 운영 관점 deep-dive

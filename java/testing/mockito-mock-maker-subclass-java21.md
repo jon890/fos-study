@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "Java 21에서 전체 테스트만 Mockito 초기화에 실패해 agent attach가 원인임을 확인하고, -javaagent 대신 mock-maker-subclass를 고른 이유를 남긴다."
 ---
 
 # Java 21 테스트에서 Mockito `mock-maker-subclass`로 JVM attach를 피하기

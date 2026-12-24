@@ -1,5 +1,6 @@
 ---
 tags: [tasks, insights]
+description: "OCR 실패가 HTTP 200 에 담겨 지표에 안 보여 오류 코드 Counter 를 추가하고, 누적 표시와 없는 namespace 라벨 필터처럼 잘못 읽히던 Grafana 쿼리를 고쳤다."
 ---
 
 # HTTP 200 응답 안의 OCR 오류를 운영 지표로 만들기

@@ -1,5 +1,6 @@
 ---
 tags: [study, insights]
+description: "실행 계획에 따라 두 UPDATE의 잠금 순서가 뒤집혀 가끔 교착하는 문제를 MySQL 8.4에서 재현하고, 1000회차 측정으로 해결책을 비교해 id 순 갱신을 고른다."
 ---
 
 # InnoDB 실행 계획이 바꾸는 잠금 순서: 같은 행을 고치는 두 UPDATE 가 가끔만 교착하는 이유

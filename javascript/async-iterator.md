@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "for await...of와 async generator의 동작을 설명하고 페이지네이션, 스트림 소비에 쓸 때와 generator의 try/finally 정리 방법을 다룬다."
 ---
 
 # Async Iterator와 제너레이터

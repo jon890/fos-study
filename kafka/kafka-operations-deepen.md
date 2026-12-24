@@ -1,6 +1,7 @@
 ---
 categories: [devops]
 tags: [Kafka, 파티션, 리밸런스, 컨슈머지연, 장애복구, study]
+description: "파티션 쏠림, 리밸런스 반복, consumer lag를 원인별로 구분하는 기준과 재시도, DLQ 운영, 장애 대응 순서, 재현 실험 방법을 안내한다."
 ---
 
 # Kafka 파티션·리밸런스·컨슈머 지연 운영

@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "RabbitMQ 의 Exchange 타입, Queue 속성, Ack, Prefetch, DLQ, Publisher Confirm 을 흔한 실수와 Spring AMQP 예제, 면접 답변 형식으로 설명한다."
 ---
 
 # RabbitMQ Basics: 실전 백엔드 관점에서 정리하는 메시지 브로커 기본기

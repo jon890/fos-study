@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "문서 파싱 서비스에 soffice.bin 좀비 420개가 쌓인 원인을 LibreOffice 런처의 조기 종료와 PID 1의 reaper 부재로 추적하고 ENTRYPOINT를 tini로 감싼다."
 ---
 
 # Docker에서 좀비 프로세스가 쌓이는 이유: PID 1 문제와 tini

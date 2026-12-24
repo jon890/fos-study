@@ -2,6 +2,7 @@
 tags: ["LLM 서빙", "추론 최적화", "추측 디코딩", "vLLM", study]
 series: "GPU 로 LLM 서빙하기"
 seriesOrder: 11
+description: "추측 토큰 7개 서빙의 자리별 수락률을 재어 늘릴수록 손해인 지점을 계산하고, 적응형 검증을 켠 vLLM의 GPU 메모리 오류를 이슈와 대조한다."
 ---
 
 # 추측 디코딩과 vLLM 적응형 검증

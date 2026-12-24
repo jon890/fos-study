@@ -2,6 +2,7 @@
 categories: [database]
 tags: [심화, study]
 thumbnail: ./images/06-agent-context-provider-thumbnail.jpg
+description: "에이전트용 Neo4j 컨텍스트 제공자를 읽기 전용 도구로 두고 입력과 출력 계약, 권한 확인 위치, Text2Cypher 제한, 최신성 상태를 설계한다."
 ---
 
 # 에이전트를 위한 Neo4j 컨텍스트 제공자 설계

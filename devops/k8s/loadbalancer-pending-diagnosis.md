@@ -3,6 +3,7 @@ series: "API Gateway를 제거하고 쿠버네티스로 직접 노출하기"
 seriesOrder: 2
 thumbnail: ./images/loadbalancer-pending-diagnosis-thumbnail.jpg
 tags: [study]
+description: "LoadBalancer가 pending에 멈춰 subnet-id를 명시한 뒤에도 503이 나자, 클러스터 안팎에서 같은 API를 호출해 내부 인증 경로 문제로 좁힌 진단 기록이다."
 ---
 
 # 선언한 LoadBalancer가 안 만들어질 때: cloud-controller-manager 장애 격리 진단기

@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "Java 백엔드 관점에서 OpenSearch의 역색인과 애널라이저, 매핑, 쿼리 DSL, alias를 이용한 무중단 재색인과 자주 겪는 함정을 안내한다."
 ---
 
 # OpenSearch 기초: 검색 엔진을 백엔드 관점에서 다루기

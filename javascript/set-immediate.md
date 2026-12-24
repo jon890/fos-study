@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "setImmediate와 setTimeout 0의 실행 순서를 비교하고, 메인 모듈에서는 Node.js v24.15.0 200회 실행 중 10회 순서가 뒤집힌 결과를 기록한다."
 ---
 
 # `setImmediate()`

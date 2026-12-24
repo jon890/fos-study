@@ -1,6 +1,7 @@
 ---
 thumbnail: ./images/llm-evaluation-framework-thumbnail.jpg
 tags: [study]
+description: "LLM 기능의 품질 저하를 잡기 위해 골든셋, 카테고리별 회귀 점검, 사람 라벨로 검증한 judge, 불확실 구간 사람 검수를 하나의 순환으로 설계한다."
 ---
 
 # LLM 평가 프레임워크: 골든셋, 회귀 테스트, LLM-as-a-judge, 사람 피드백 루프

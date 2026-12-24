@@ -1,5 +1,6 @@
 ---
 tags: [tasks, insights]
+description: "Spring Boot 4 로 올리며 컴파일과 기동은 되는데 달라진 동작과, Prometheus 의 중복 Accept 파라미터를 Spring 7.1.1 이 거절해 지표 수집이 406 으로 실패한 일을 다룬다."
 ---
 
 # Spring Boot 4로 올리면서 기존 동작을 지킨 방법

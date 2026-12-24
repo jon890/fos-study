@@ -1,6 +1,7 @@
 ---
 thumbnail: ./images/claude-code-usage-reflection-2-thumbnail.jpg
 tags: [study, insights]
+description: "5주 동안 Claude Code 스킬과 CLAUDE.md를 키우며 사고마다 규칙을 추가하고 실행 단계에 자가 점검을 넣은 과정, 전역과 프로젝트 배치 기준을 기록한다."
 ---
 
 # Claude Code를 5주 더 쓰며 스킬과 CLAUDE.md를 키운 방식
