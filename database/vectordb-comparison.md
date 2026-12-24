@@ -1,6 +1,7 @@
 ---
 categories: [AI]
 tags: [study]
+description: "벡터 DB 5종을 인덱스, 하이브리드 검색, 분산 확장, 운영 부담으로 비교하고 벡터 메모리 계산법과 데이터 규모 및 조건별 선택 기준을 제시한다."
 ---
 
 # 벡터 DB 어떻게 고를까: OpenSearch · Milvus · Qdrant · Vespa · pgvector 비교

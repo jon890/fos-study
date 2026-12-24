@@ -2,6 +2,7 @@
 tags: ["LLM 서빙", "추론 최적화", "배칭", study]
 series: "GPU 로 LLM 서빙하기"
 seriesOrder: 7
+description: "batch 1 디코딩이 GPU를 놀리는 이유와 static batching의 대기 문제를 설명하고, 토큰 단위로 배치를 다시 짜는 continuous batching의 한계를 다룬다."
 ---
 
 # 배칭과 GPU 활용률: batch 1이 GPU를 놀리는 이유부터 continuous batching까지

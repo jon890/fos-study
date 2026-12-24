@@ -2,6 +2,7 @@
 tags: [study]
 series: "자바 백엔드 개발자를 위한 Python 입문"
 seriesOrder: 7
+description: "PyTorch 워커를 새로 띄울 때마다 드는 워밍업 평균 5.74초를 import, 모델 읽기, GPU 전송, CUDA 초기화, JIT 예열 다섯 단계로 나눠 설명한다."
 ---
 
 # PyTorch 기초: 텐서, 디바이스, 그리고 모델 로딩이 무거운 이유

@@ -2,6 +2,7 @@
 tags: [study, vLLM, GPU]
 series: "GPU 로 LLM 서빙하기"
 seriesOrder: 10
+description: "작성 단계에서 system 지시와 도구 구성이 달라져 43,967토큰 중 2,208토큰만 캐시에서 읽은 사례를 바탕으로 프롬프트 배치를 바꾼 방법을 다룬다."
 ---
 
 # vLLM prefix cache를 살리는 프롬프트 배치

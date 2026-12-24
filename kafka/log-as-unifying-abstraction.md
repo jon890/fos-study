@@ -1,6 +1,7 @@
 ---
 categories: [architecture/distributed-systems]
 tags: [Kafka, 분산시스템, 데이터파이프라인, study]
+description: "Kafka를 메시지 큐가 아닌 추가 전용 로그로 보고 복제, 오프셋 재처리, 스트림과 테이블, compaction, 처리량 구조가 연결되는 원리를 설명한다."
 ---
 
 # Kafka를 로그로 이해하기: 복제, 재처리, 상태와 데이터 통합

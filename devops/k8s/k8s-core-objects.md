@@ -3,6 +3,7 @@ series: "백엔드 개발자를 위한 쿠버네티스 기본기"
 seriesOrder: 3
 thumbnail: ./images/k8s-core-objects-thumbnail.jpg
 tags: [study]
+description: "Pod, Service, Ingress, Namespace를 label selector와 트래픽 흐름 관계로 묶어 설명하고 namespaced와 cluster-scoped 리소스의 차이를 정리한다."
 ---
 
 # 쿠버네티스 핵심 객체 4종: Pod, Service, Ingress, Namespace의 관계

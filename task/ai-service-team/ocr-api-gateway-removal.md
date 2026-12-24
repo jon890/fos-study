@@ -1,6 +1,7 @@
 ---
 thumbnail: ./images/ocr-api-gateway-removal-thumbnail.jpg
 tags: [tasks]
+description: "5MB 요청 제한 때문에 API Gateway 를 없애고 공인 LoadBalancer 를 붙이다가, 퇴사자 권한에 묶인 LB 발급 실패와 IP 허용 목록 우회를 겪고 고친 기록이다."
 ---
 
 # API Gateway를 제거하고 공인 LoadBalancer로 직접 노출하기

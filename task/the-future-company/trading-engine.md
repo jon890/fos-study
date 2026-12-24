@@ -1,5 +1,6 @@
 ---
 tags: [tasks]
+description: "게임 아이템 P2P 거래소를 Redis Streams, JSON, RediSearch로 만들고 가격 시간 우선 체결을 구현했다. busy-wait, 원자성 부재, 단일 인스턴스의 처리량 한계를 분석한다."
 ---
 
 # 게임 아이템 거래소 엔진 구현기

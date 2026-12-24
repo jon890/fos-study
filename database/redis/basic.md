@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "Redis가 빠른 이유와 자료구조별 명령과 쓰임새를 설명하고, O(N) 명령의 블로킹과 메모리 파편화, Sentinel과 Cluster 구성의 주의점을 다룬다."
 ---
 
 # Redis

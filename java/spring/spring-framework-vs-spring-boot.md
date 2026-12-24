@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "Spring Boot가 Framework 위에 더한 기능과 조건부 자동 설정의 동작, DataSource와 ObjectMapper를 직접 재정의할 때 생기는 차이를 설명한다."
 ---
 
 # Spring Framework vs Spring Boot: 백엔드 개발자가 진짜 알아야 할 차이

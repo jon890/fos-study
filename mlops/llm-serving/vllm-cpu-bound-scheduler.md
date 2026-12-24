@@ -2,6 +2,7 @@
 tags: [study, vLLM, GPU]
 series: "GPU 로 LLM 서빙하기"
 seriesOrder: 9
+description: "vLLM에서 CPU의 문법 마스크와 배치 준비가 GPU를 쉬게 하는 경로를 설명하고, 공백과 빈 항목 반복 출력을 제한한 설정의 검증 결과를 남긴다."
 ---
 
 # vLLM의 스케줄러 루프가 CPU에 묶이면 왜 GPU가 쉬는가

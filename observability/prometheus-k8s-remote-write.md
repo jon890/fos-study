@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "K8s에서 Prometheus Agent 모드로 remote_write를 구성하다 겪은 플래그 충돌, 메모리 제한 누락에 따른 노드 장애, 설정 로드 실패의 해법을 남긴다."
 ---
 
 # K8s 위 Spring Boot 앱의 메트릭 수집

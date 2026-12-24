@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "두 서버를 동기 HTTP 호출로 묶은 베팅 처리에서 타임아웃 때 한쪽만 완료되는 위험을 짚고, 2PC, Saga, TCC 가운데 Saga를 권하는 이유를 설명한다."
 ---
 
 # 분산 트랜잭션

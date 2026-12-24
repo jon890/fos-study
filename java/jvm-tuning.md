@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "JVM 메모리 구조와 GC 튜닝을 정리하고, 당첨금 리스트 누적으로 난 시뮬레이터 힙 OOM을 Welford 알고리즘으로 바꿔 상수 메모리로 줄인 사례를 다룬다."
 ---
 
 # JVM 튜닝 실전: 메모리 구조부터 Virtual Threads, GC 튜닝, 프로파일링까지

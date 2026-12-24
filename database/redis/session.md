@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "다중 서버의 세션 불일치를 Redis 중앙 저장소로 해결하는 방법과 Spring Session 설정, JWT와의 무효화 차이, 세션 고정 공격과 장애 대비를 설명한다."
 ---
 
 # Redis 세션 저장소 (Session Store)

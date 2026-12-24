@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "클라이언트는 Connection reset by peer로 실패했는데 서버는 처리와 과금을 마친 사건에서, 프록시 구간별 TCP 연결을 따져 RST를 보낸 곳을 좁힌다."
 ---
 
 # Connection reset by peer는 누가 보낸 걸까: 리버스 프록시 홉마다 TCP 연결은 따로 논다

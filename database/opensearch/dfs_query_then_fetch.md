@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "샤드별 통계 때문에 BM25 점수가 왜곡되는 문제를 DFS Query Then Fetch가 어떻게 보정하는지 설명하고 RAG에서는 재순위화를 권한다."
 ---
 
 # DFS Query Then Fetch

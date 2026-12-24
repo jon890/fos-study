@@ -2,6 +2,7 @@
 tags: ["Model Router", "LLM 서빙", "운영", study]
 series: "GPU 로 LLM 서빙하기"
 seriesOrder: 14
+description: "라우터에 모델 선택을 맡기면 생기는 컨텍스트 한도 축소, 대상 목록 변동, 응답 모델 추적, 캐시 적중 저하와 그 대응 설정을 설명한다."
 ---
 
 # 모델을 골라주는 계층이 대신 가져오는 제약

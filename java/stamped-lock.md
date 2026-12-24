@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "읽기가 몰려도 로컬 캐시 갱신이 밀리지 않아야 한다는 요구에 StampedLock의 낙관적 읽기를 적용하고 ReentrantReadWriteLock과의 차이를 비교한다."
 ---
 
 # Java StampedLock: 읽기 폭주에도 쓰기가 밀리지 않는 락

@@ -2,6 +2,7 @@
 series: "PostgreSQL 실행 계획 읽기"
 seriesOrder: 2
 tags: [study]
+description: "Index Cond와 Filter, 커버링 인덱스, generic plan, TimescaleDB 청크 제외를 직접 실행해 읽은 블록 수와 Heap Fetches 변화를 비교한다."
 ---
 
 # PostgreSQL 실행 계획 읽기: Index Cond와 Filter, heap 접근, generic plan과 TimescaleDB 청크 제외

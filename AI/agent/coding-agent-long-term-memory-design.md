@@ -1,6 +1,7 @@
 ---
 thumbnail: ./images/coding-agent-long-term-memory-design-thumbnail.jpg
 tags: [study]
+description: "코딩 에이전트의 파일 기반 기억 사례에서 출발해 저장하지 말아야 할 정보, 읽기와 쓰기 경로 분리, 정정과 삭제, 평가 항목을 설계한다."
 ---
 
 # 코딩 에이전트 장기 기억은 무엇을 저장하고 언제 다시 읽어야 할까

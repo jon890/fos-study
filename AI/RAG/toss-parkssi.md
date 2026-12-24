@@ -1,6 +1,7 @@
 ---
 thumbnail: ./images/toss-parkssi-thumbnail.jpg
 tags: [study]
+description: "머릿속에만 있는 지식을 문서로 만들기 위해 IDE 플러그인, 코드 기반 레퍼런스 생성, 메신저 대화를 PR로 올리는 봇을 둔 발표 내용을 적었다."
 ---
 
 # 토스 : 100번 실패하고 살려낸 문서 시스템

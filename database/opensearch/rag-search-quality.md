@@ -1,6 +1,7 @@
 ---
 categories: [AI]
 tags: [study]
+description: "구현된 RAG 코드를 분석해 BM25와 kNN 점수를 0.3과 0.7 비중으로 합치는 방식, 재순위화, 앞뒤 청크를 함께 돌려주는 Sentence Window를 설명한다."
 ---
 
 # OpenSearch로 RAG 검색 품질 높이기: Hybrid Search, Reranking, Sentence Window

@@ -2,6 +2,7 @@
 categories: [AI]
 tags: [심화, LLM, hallucination, long-context, study]
 thumbnail: ./images/why-llms-hallucinate-and-lose-context-thumbnail.jpg
+description: "다음 토큰 학습에 진실 검증 단계가 없다는 점에서 환각을 설명하고, Lost in the Middle 실험과 추측 보상 분석을 연결해 생성과 검증을 나누는 설계 원칙을 낸다."
 ---
 
 # 다음 토큰 예측은 왜 환각과 긴 컨텍스트 실패로 이어지는가

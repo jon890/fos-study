@@ -1,6 +1,7 @@
 ---
 tags: [study, jpa, mysql, uuid]
 categories: [database/mysql]
+description: "엔티티 기본키는 Long IDENTITY로 통일하고 외부 식별자만 UUID v7 컬럼으로 두기로 한 이유를 인덱스 비용, 배치 제약, 대안 비교로 설명한다."
 ---
 
 # JPA 식별자 전략: Long IDENTITY와 외부용 UUID v7

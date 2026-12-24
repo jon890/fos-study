@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "Node.js에서 keep-alive 커넥션 풀이 필요한 이유, HTTP/1.0과 1.1의 차이, 죽은 연결 재사용과 LB idle timeout 문제, 권장 설정값을 요약한다."
 ---
 
 # HTTP Connection Pool

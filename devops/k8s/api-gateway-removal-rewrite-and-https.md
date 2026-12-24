@@ -3,6 +3,7 @@ series: "API Gateway를 제거하고 쿠버네티스로 직접 노출하기"
 seriesOrder: 4
 thumbnail: ./images/api-gateway-removal-rewrite-and-https-thumbnail.jpg
 tags: [study]
+description: "API Gateway를 빼고 nginx Ingress로 옮기며 rewrite 23개를 정규식 4개로 묶고, 요청 크기 20MB를 막던 nginx, 앱 버퍼, Envoy, 메모리 병목 4개를 푼 기록이다."
 ---
 
 # API Gateway를 제거한 자리 채우기: path rewrite, 요청 크기 병목 4개, 그리고 HTTPS

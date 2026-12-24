@@ -2,6 +2,7 @@
 tags: [study]
 series: "GPU 로 LLM 서빙하기"
 seriesOrder: 5
+description: "Python GPU 워커 풀에서 워커 재생성 5.74초, 작업 3건마다 재활용하며 쌓인 워밍업, 전체 풀 동시 재시작에 따른 503 거부를 실측해 원인을 짚는다."
 ---
 
 # Multi-process GPU 워크로드: 자바 ThreadPool 사용자가 만나는 모델 차이

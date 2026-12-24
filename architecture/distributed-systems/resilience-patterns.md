@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "Timeout, Retry, Circuit Breaker, Bulkhead, Backpressure를 어떤 순서로 조합해야 재시도 폭주와 연쇄 장애를 막는지 Java와 Spring 설정 예로 설명한다."
 ---
 
 # 시니어 백엔드를 위한 Resilience 패턴 실전 가이드: Timeout, Retry, Circuit Breaker, Bulkhead, Backpressure

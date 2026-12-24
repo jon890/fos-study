@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "InnoDB의 Read View 생성 시점, 일반 읽기와 잠금 읽기의 차이, Record, Gap, Next-Key 잠금과 인덱스가 없을 때의 잠금 범위를 설명한다."
 ---
 
 # InnoDB 트랜잭션과 잠금

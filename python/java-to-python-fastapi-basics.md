@@ -2,6 +2,7 @@
 tags: [study]
 series: "자바 백엔드 개발자를 위한 Python 입문"
 seriesOrder: 4
+description: "Spring Boot 사용자를 위해 FastAPI의 라우팅, Pydantic 검증, Depends 의존성 주입, lifespan을 대응시키고 트랜잭션 관리가 없는 점 등 한계를 짚는다."
 ---
 
 # FastAPI 기초: Spring Boot 사용자가 빠르게 익히는 법

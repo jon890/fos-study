@@ -1,6 +1,7 @@
 ---
 thumbnail: ./images/claude-code-skill-system-thumbnail.jpg
 tags: [study]
+description: "Claude Code의 Skill 개념과 만드는 법을 소개하고, SSO 내부 시스템의 결재 폼과 공수 입력 그리드를 브라우저 자동화 Skill로 만들 때 JS를 직접 호출해야 했던 경험을 담는다."
 ---
 
 # Claude Code의 Skill 시스템 - 개발자를 위한 AI 자동화의 새로운 차원

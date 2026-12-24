@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "MDC의 ThreadLocal 특성 때문에 생기는 traceId 유실과 혼입, OpenTelemetry와의 역할 분담을 설명하고 OTel 대신 X-Request-Id와 MDC를 고른 이유를 밝힌다."
 ---
 
 # 로그에 traceId 남기기: MDC 부터 OpenTelemetry 까지

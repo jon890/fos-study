@@ -1,6 +1,7 @@
 ---
 tags: [study]
 categories: [devops]
+description: "Docker의 PostgreSQL 17 집계 쿼리가 디스크 여유에도 No space left on device로 실패한 원인이 64MB인 /dev/shm임을 확인하고 shm_size를 512m로 늘린다."
 ---
 
 # Docker의 PostgreSQL 병렬 쿼리가 디스크가 남아도 No space left on device로 실패하는 이유

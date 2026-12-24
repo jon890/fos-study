@@ -1,6 +1,7 @@
 ---
 tags: [study, insights]
 categories: [java]
+description: "에이전트 코드에서 반복된 긴 메서드와 손으로 쓴 생성자를 규칙 문서와 ArchUnit으로 막고, SOURCE 애노테이션과 클래스 수준 선언을 검사가 놓친 사례를 기록한다."
 ---
 
 # AI 코딩 에이전트의 코드 컨벤션은 규칙 문서와 결정적 검사로 지킨다

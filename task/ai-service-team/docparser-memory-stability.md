@@ -2,6 +2,7 @@
 tags: [tasks]
 series: "Document Parser 구축·운영"
 seriesOrder: 3
+description: "문서 파싱 서비스에서 안 멈추는 워커, 대용량 엑셀 메모리, 좀비 420개, 방치된 러너 프로세스, CUDA 중복으로 커진 이미지를 각각 고친 기록이다."
 ---
 
 # 문서 파싱 서비스, 리소스가 새는 자리를 하나씩 틀어막은 기록

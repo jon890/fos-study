@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "Redis 분산 락을 SET NX EX로 구현할 때 해제 전에 소유자를 확인해야 하는 이유와 Redisson의 Watchdog, Redlock의 한계와 선택 기준을 설명한다."
 ---
 
 # Redis 분산 락 (Distributed Lock)

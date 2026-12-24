@@ -3,6 +3,7 @@ series: "API Gateway를 제거하고 쿠버네티스로 직접 노출하기"
 seriesOrder: 3
 thumbnail: ./images/managed-cluster-identity-trust-thumbnail.jpg
 tags: [study]
+description: "생성자 계정의 권한 상실로 LB, 볼륨, 업그레이드가 차례로 실패한 원인을 trust 인증에서 찾고, 키페어 변경 기능으로 service user 모델로 전환해 복구한다."
 ---
 
 # 관리형 클러스터는 누구의 권한으로 클라우드를 만지는가: trust 단절과 service user 전환

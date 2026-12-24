@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "HTTP/JSON 요청을 gRPC 백엔드로 보내는 OCR 프로젝트를 예로 Envoy의 Listener, Filter Chain, Cluster와 grpc_json_transcoder 동작, Istio와의 관계를 설명한다."
 ---
 
 # Envoy Proxy

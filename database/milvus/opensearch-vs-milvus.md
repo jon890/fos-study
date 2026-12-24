@@ -1,6 +1,7 @@
 ---
 categories: [AI]
 tags: [study]
+description: "OpenSearch에서 Milvus로 옮길지 검토하며 같은 임베딩과 한국어 데이터로 검색 결과를 비교하고, 차이가 품질보다 아키텍처와 기능 폭에 있다고 판단한다."
 ---
 
 # OpenSearch vs Milvus: 벡터 검색, 무엇이 어떻게 다른가

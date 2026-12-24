@@ -2,6 +2,7 @@
 tags: [tasks]
 series: "Document Parser 구축·운영"
 seriesOrder: 2
+description: "OCR 병렬 풀이 84% 비어 돌던 원인과 PPTX 이미지 왕복 처리를 고쳤고, 로컬에서 30% 빨라진 threaded pipeline 이 T4 GPU 에서는 +1%에 그친 이유를 확인했다."
 ---
 
 # 문서 파싱 서비스 성능 최적화: OCR 병렬화부터 GPU 직렬 추론 실측까지

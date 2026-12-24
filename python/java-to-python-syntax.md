@@ -2,6 +2,7 @@
 tags: [study]
 series: "자바 백엔드 개발자를 위한 Python 입문"
 seriesOrder: 1
+description: "자바 개발자가 Python 코드를 읽을 때 헷갈리는 타입 힌트, mutable default argument, self, 가변 인자, truthy 판정을 자바와 비교해 설명한다."
 ---
 
 # Java 개발자를 위한 Python 문법 핵심

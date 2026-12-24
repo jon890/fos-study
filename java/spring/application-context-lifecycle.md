@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "AbstractApplicationContext의 refresh 단계에서 빈 정의 로딩, 후처리기 등록, 싱글톤 생성이 일어나는 순서와 종료 때 빈이 파괴되는 순서를 정리한다."
 ---
 
 # Application Context의 생명주기

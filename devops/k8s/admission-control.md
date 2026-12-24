@@ -3,6 +3,7 @@ series: "백엔드 개발자를 위한 쿠버네티스 기본기"
 seriesOrder: 5
 thumbnail: ./images/admission-control-thumbnail.jpg
 tags: [study]
+description: "admission이 etcd 저장 직전에 동작함을 설명하고, class와 무관하게 모든 Ingress를 검사하는 webhook의 self-lock 위험 때문에 외부용 controller의 webhook을 끈 결정을 다룬다."
 ---
 
 # 쿠버네티스 Admission 단계: 리소스가 etcd에 저장되기 직전에 무슨 일이 일어나는가

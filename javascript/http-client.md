@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "Node.js의 native fetch, undici, axios, ky, got을 비교해 interceptor, retry, 성능, 브라우저 호환 면의 장단점과 선택 기준을 정리한다."
 ---
 
 # Http Client

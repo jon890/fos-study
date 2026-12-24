@@ -1,6 +1,7 @@
 ---
 tags: [study, insights]
 categories: [architecture/distributed-systems]
+description: "PR은 변경 조각 파일만 남기고 머지 뒤 봇이 버전을 계산한다. 릴리스 목록이 같은 브랜치에 있을 때 커밋 두 개를 한 번에 push하고 실패 상태를 구분하는 방법을 다룬다."
 ---
 
 # PR 은 변경 조각만 남기고, 버전과 릴리스는 머지 뒤 봇이 정한다

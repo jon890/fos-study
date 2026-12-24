@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "커밋 전에 외부 알림이 나가는 문제를 TransactionSynchronization의 콜백 시점으로 설명하고 실패 기록과 재전송, Outbox로 보완하는 방법을 다룬다."
 ---
 
 # Spring TransactionSynchronization 실전: 커밋 이후 외부 호출을 안전하게 묶는 법

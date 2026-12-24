@@ -1,6 +1,7 @@
 ---
 thumbnail: ./images/termination-signal-process-layers-thumbnail.jpg
 tags: [study]
+description: "종료 설정이 맞는데도 요청이 끊긴 원인이 func-e 런처가 SIGTERM을 envoy에 전달하지 않는 것임을 로그 파일로 확인하고 admin API 종료로 바꾼다."
 ---
 
 # 종료 신호는 어디서 멈추는가

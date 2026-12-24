@@ -1,5 +1,6 @@
 ---
 tags: ["LLM 서빙", "vLLM", "구조화 출력", tasks, insights]
+description: "LLM 이 JSON 필드 사이에 공백을 반복하고 빈 객체를 쌓던 문제를 xgrammar 공백 금지, 배열 상한, 동시 처리 32 같은 설정으로 대응하고 확인한 범위를 적었다."
 ---
 
 # LLM 응답이 공백과 빈 항목을 반복했을 때 바꾼 설정

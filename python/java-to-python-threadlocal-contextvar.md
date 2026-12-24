@@ -2,6 +2,7 @@
 tags: [study]
 series: "자바 백엔드 개발자를 위한 Python 입문"
 seriesOrder: 6
+description: "자바의 MDC 를 Python 으로 옮길 때 threading.local 은 async 에서 값이 섞여 contextvars 를 골랐고, gRPC 추론 서버의 요청 ID 전파에 적용한 설계를 설명한다."
 ---
 
 # ThreadLocal 에서 contextvars 로: Python 의 요청 컨텍스트 전파

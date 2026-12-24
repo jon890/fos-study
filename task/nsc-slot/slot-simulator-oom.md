@@ -1,5 +1,6 @@
 ---
 tags: [tasks, insights]
+description: "시뮬레이터가 분산 계산을 위해 당첨금을 모두 목록에 쌓아 OOM이 났다. 힙을 12GB로 늘린 임시 조치 뒤 Welford 온라인 알고리즘으로 바꾸고 오차를 비교했다."
 ---
 
 # 시뮬레이터 OOM: Welford's Online Algorithm으로 전환

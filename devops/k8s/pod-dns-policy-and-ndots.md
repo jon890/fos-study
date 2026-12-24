@@ -3,6 +3,7 @@ tags: [심화, study]
 series: "API Gateway를 제거하고 쿠버네티스로 직접 노출하기"
 seriesOrder: 7
 thumbnail: ./images/pod-dns-policy-and-ndots-thumbnail.jpg
+description: "dnsPolicy Default 때문에 서비스 이름을 못 풀어 공인 도메인으로 우회하던 파드를 resolv.conf 비교로 진단하고, ndots에 따른 FQDN 조회 지연을 측정한다."
 ---
 
 # 파드가 서비스 이름을 못 푸는 이유: dnsPolicy 4종과 ndots

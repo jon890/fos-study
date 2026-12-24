@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "JPA에 익숙한 개발자를 위해 MyBatis의 resultMap, 동적 SQL, 페이징, 배치 입력과 JPA 혼용 때의 flush 시점 함정을 정리한다."
 ---
 
 # MyBatis 기본기: XML Mapper, resultMap, 동적 SQL, 운영 패턴 정리

@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "@StepScope와 @JobScope의 동작을 설명하고, 재시작 때 인메모리 빈이 비는 문제, ExecutionContext 중첩 저장 실패, 같은 타입 빈 충돌의 해결을 다룬다."
 ---
 
 # @StepScope: Step 실행마다 새로운 빈을 만드는 이유

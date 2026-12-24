@@ -1,5 +1,6 @@
 ---
 tags: [tasks]
+description: "Rollup으로 빌드하던 Svelte 프론트엔드를 Vite로 옮겼다. 환경별 블록체인 지갑 SDK 파일이 모두 번들에 들어가는 문제는 직접 만든 플러그인으로 지웠다."
 ---
 
 # Svelte 프론트엔드 번들러 Vite로 교체

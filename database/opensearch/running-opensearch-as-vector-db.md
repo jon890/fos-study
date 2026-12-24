@@ -1,6 +1,7 @@
 ---
 categories: [AI]
 tags: [study]
+description: "벡터 검색 클러스터의 JVM heap은 12%인데 k-NN 그래프가 native 메모리에서 circuit breaker 한도를 넘긴 실측과 샤드가 3000개를 넘은 원인을 다룬다."
 ---
 
 # OpenSearch를 벡터 DB로 굴리며 알게 된 것: 벡터는 heap이 아니라 native에 산다

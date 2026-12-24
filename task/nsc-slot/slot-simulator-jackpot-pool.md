@@ -1,5 +1,6 @@
 ---
 tags: [tasks]
+description: "멀티스레드 시뮬레이터가 잭팟 풀을 ThreadLocal에 두어 누적액이 맞지 않던 버그를 고쳤다. AtomicReference 공유 맵으로 바꾸고 생성과 삭제를 시뮬레이션 단위로 옮겼다."
 ---
 
 # 시뮬레이터 잭팟 풀: ThreadLocal 격리 버그

@@ -1,5 +1,6 @@
 ---
 tags: [tasks]
+description: "슬롯 도메인을 모르는 AI 에이전트가 없는 클래스를 만들어 내던 문제에 Cursor Rules 파일을 구축해 대응했다. 패키지 경로를 적어야 했고 오래된 규칙은 해가 됐다."
 ---
 
 # AI 개발 도구 도입 및 Cursor Rules 구축

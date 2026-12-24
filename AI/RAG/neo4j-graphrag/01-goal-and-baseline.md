@@ -2,6 +2,7 @@
 categories: [database]
 tags: [심화, study]
 thumbnail: ./images/01-goal-and-baseline-thumbnail.jpg
+description: "Neo4j GraphRAG를 관계형 질문에서만 도입하기 위해 벡터 기준선과 그래프 기준선, 필수 근거 재현율, 권한과 출처 통과 조건을 정한다."
 ---
 
 # Neo4j GraphRAG의 목표와 기준선

@@ -1,5 +1,6 @@
 ---
 tags: [tasks]
+description: "static 호출과 복사된 스핀 서비스 때문에 테스트가 어려웠던 코드를 1년 동안 작은 PR로 고쳤다. 테스트의 static 호출은 69곳에서 4곳으로 줄었고 파라미터 객체는 남았다."
 ---
 
 # 첫 슬롯을 만들며 시작된 1년의 아키텍처 정리: SpinOperationHandler와 static 해체, 그리고 남은 과제

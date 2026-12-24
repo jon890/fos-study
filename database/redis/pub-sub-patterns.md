@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "Redis Pub/Sub을 캐시 무효화, WebSocket 전파, 토큰 폐기에 쓰는 패턴과 유실 위험, 영속성이 필요해 RabbitMQ Fanout을 골랐던 경험을 다룬다."
 ---
 
 # Redis Pub/Sub 패턴 심화: 실전 활용과 메시지 큐와의 경계

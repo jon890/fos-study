@@ -2,6 +2,7 @@
 categories: [database]
 tags: [심화, study]
 thumbnail: ./images/08-production-security-operations-thumbnail.jpg
+description: "Neo4j Community 학습 환경과 운영 환경의 차이를 나누고 읽기 계정, Text2Cypher 제한, 최신성, 재적재, APOC와 GDS 선택 기준을 정리한다."
 ---
 
 # 권한·최신성·성능을 포함한 Neo4j 운영 설계

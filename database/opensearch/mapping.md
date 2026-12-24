@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "OpenSearch의 keyword 필드에 Long 값을 그대로 보내면 에러 없이 매칭에 실패해 mustNot 삭제 조건이 전부 삭제로 뒤집히는 문제와 text 타입과의 차이를 다룬다."
 ---
 
 # Mapping

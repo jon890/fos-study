@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "로그, 메트릭, 트레이스의 역할부터 MDC 전파, RED와 USE, 백분위수, Prometheus 타입, 샘플링, 알림 설계까지 면접 답변 틀과 함께 다룬다."
 ---
 
 # Observability 입문: 시니어 백엔드가 장애를 탐지하고 대응하는 방식

@@ -2,6 +2,7 @@
 tags: ["Model Router", "LLM 서빙", "streaming", study]
 series: "GPU 로 LLM 서빙하기"
 seriesOrder: 16
+description: "LLM 스트리밍에서 첫 토큰 뒤에는 다른 모델로 재시도할 수 없는 이유와 남는 선택지, LiteLLM 미해결 이슈, 중간 오류와 timeout 처리를 다룬다."
 ---
 
 # 첫 토큰이 나간 뒤에는 재시도할 수 없다

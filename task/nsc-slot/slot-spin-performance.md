@@ -1,5 +1,6 @@
 ---
 tags: [tasks, insights]
+description: "느린 슬롯 시뮬레이션에 가중치 선택을 Alias Method로 바꾼 내용을 짧게 기록한다. 난수 생성기와 분포 선택을 분리해야 성능을 비교할 수 있다는 점을 짚는다."
 ---
 
 # 슬롯 스핀 성능 최적화: Alias Method 적용

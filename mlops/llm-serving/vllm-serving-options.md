@@ -2,6 +2,7 @@
 tags: ["LLM 서빙", "vLLM", "구조화 출력", study]
 series: "GPU 로 LLM 서빙하기"
 seriesOrder: 8
+description: "vLLM 기동 옵션을 요청 흐름별로 설명하고 운영 서버에서 고른 값과 이유, 동시 처리 상한 24와 32의 부하 비교, 공백 반복 출력을 막은 설정을 담는다."
 ---
 
 # vLLM 서버 옵션 지도: 요청 흐름으로 읽는 기동 옵션

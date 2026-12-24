@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "InnoDB의 Redo Log와 Undo Log가 커밋, 롤백, 크래시 복구에서 맡는 역할과 Undo 페이지 변경까지 Redo로 보호하는 이유를 설명한다."
 ---
 
 # InnoDB Redo Log & Undo Log: WAL, Crash Recovery, Rollback 연계

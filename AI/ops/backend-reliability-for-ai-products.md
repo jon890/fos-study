@@ -1,6 +1,7 @@
 ---
 thumbnail: ./images/backend-reliability-for-ai-products-thumbnail.jpg
 tags: [study]
+description: "LLM 제품 백엔드의 안정성을 지연, 비용, 권한, 관측, 실패 처리 다섯 축으로 나눠 요청 단위 예산, 폴백 사다리, 부작용별 재시도 기준을 설계한다."
 ---
 
 # AI 제품 백엔드 안정성 설계

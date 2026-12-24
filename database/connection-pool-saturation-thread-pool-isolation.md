@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "DB 커넥션 풀 포화가 Tomcat 워커 고갈로 번지는 과정을 설명하고, 풀과 실행기 격리, 타임아웃 계층, 관측 지표로 막는 방법을 다룬다."
 ---
 
 # DB Connection Pool Saturation과 Thread Pool 격리

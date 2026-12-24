@@ -2,6 +2,7 @@
 categories: [AI]
 tags: [심화, context-engineering, AI-agent, study]
 thumbnail: ./images/lost-in-the-middle-context-management-thumbnail.jpg
+description: "긴 입력에서 근거 위치에 따라 정확도가 달라지는 연구 결과와 반례를 살피고, 상태 외부화, 입력 조립, 새 컨텍스트 리뷰를 설계 가설로 제안한다."
 ---
 
 # Lost in the Middle와 컨텍스트 관리: 긴 작업을 결정론적으로 이어가는 방법

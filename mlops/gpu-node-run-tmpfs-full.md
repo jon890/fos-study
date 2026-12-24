@@ -2,6 +2,7 @@
 tags: [study]
 series: "GPU 로 LLM 서빙하기"
 seriesOrder: 20
+description: "GPU 노드에서 루트 디스크는 16%인데 8.9G인 /run tmpfs가 가득 차 Pod 생성이 실패한 원인을 추적하고 16G 확장으로 복구한 과정을 남긴다."
 ---
 
 # Kubernetes GPU 노드에서 /run tmpfs가 꽉 차서 Pod가 안 뜰 때

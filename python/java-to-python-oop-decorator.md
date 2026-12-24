@@ -2,6 +2,7 @@
 tags: [study]
 series: "자바 백엔드 개발자를 위한 Python 입문"
 seriesOrder: 3
+description: "dunder 메서드, property, dataclass, 다중상속, Protocol, 데코레이터, 컨텍스트 매니저, yield를 자바 개념과 비교해 동작 차이를 설명한다."
 ---
 
 # Java 개발자를 위한 Python 심화: OOP·데코레이터·컨텍스트 매니저

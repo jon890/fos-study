@@ -1,5 +1,6 @@
 ---
 tags: [study]
+description: "Filter, Interceptor, AOP의 실행 위치와 알 수 있는 정보를 비교해 인증, 본문 로깅, 요청 ID, 실행 시간 측정을 어디에 둘지 고르는 기준을 제시한다."
 ---
 
 # Filter, Interceptor, AOP: Spring 요청 처리 파이프라인에서의 관심사 분리

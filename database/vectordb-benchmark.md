@@ -1,6 +1,7 @@
 ---
 categories: [database]
 tags: [심화, study]
+description: "벡터 DB 5종을 같은 장비에서 직접 벤치마크해 recall을 0.95로 맞춘 QPS를 비교하고, 사내 데이터와 1000만 건에서 순위 경향이 유지되는지 확인한다."
 ---
 
 # 벡터 DB 5종을 실제로 벤치마크했다: 같은 recall에서 QPS는 얼마나 갈리나

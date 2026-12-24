@@ -1,5 +1,6 @@
 ---
 tags: [study, insights]
+description: "Python 서버의 RSS 가 줄지 않는 이유를 CPython 참조 횟수, pymalloc arena, glibc 할당자 계층으로 나누고 gc.collect 와 malloc_trim 이 각각 해결하는 범위를 설명한다."
 ---
 
 # Python 서버의 RSS가 줄지 않는 이유: CPython, gc.collect(), malloc_trim
