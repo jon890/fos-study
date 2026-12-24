@@ -9,6 +9,10 @@ Java 언어·JVM·생태계 학습 기록. 하위 폴더는 주제별 세부 정
 - [JDBC](./jdbc/README.md) — 커서, 배치 처리
 - [Java Testing](./testing/README.md) — Mockito, JVM 테스트 환경, CI 테스트 안정화
 
+## 언어 기능
+
+- [Java 람다의 변수 캡처: 변수가 아니라 값을 보관한다](./lambda-variable-capture.md) — `effectively final`, `this` 캡처와 메모리, JavaScript 클로저와의 차이
+
 ## JVM과 성능
 
 - [JVM 튜닝 실전](./jvm-tuning.md) — 메모리 구조, GC, Virtual Threads, 프로파일링
