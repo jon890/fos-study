@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "MySQL JDBC는 기본으로 결과 전체를 메모리에 올린다. useCursorFetch와 Integer.MIN_VALUE로 나눠 읽는 방법과 주의점을 설명한다."
+index: false
 ---
 
 # MySQL JDBC Cursor 방식

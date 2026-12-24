@@ -3,6 +3,7 @@ tags: [study]
 series: "GPU 로 LLM 서빙하기"
 seriesOrder: 2
 description: "같은 머신에서 nvidia-smi, nvcc, torch.version.cuda가 서로 다른 CUDA 버전을 말한 이유를 Driver API와 Runtime API의 층으로 나눠 설명한다."
+index: false
 ---
 
 # Python CUDA 버전 생태계: nvidia-smi, nvcc, pip, conda가 다 다른 버전을 말하는 이유

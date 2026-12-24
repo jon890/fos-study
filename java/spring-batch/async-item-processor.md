@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "AsyncItemProcessor에서 청크 크기, 스레드 풀, DB 커넥션 풀을 맞추는 기준과 Writer에 남은 무거운 I/O를 Processor로 옮기는 개선안을 다룬다."
+index: false
 ---
 
 # AsyncItemProcessor

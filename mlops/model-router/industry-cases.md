@@ -3,6 +3,7 @@ tags: ["Model Router", "LLM 서빙", "사례", study, insights]
 series: "GPU 로 LLM 서빙하기"
 seriesOrder: 19
 description: "국내외 기업의 공개 LLM 서빙 사례를 모델 선택 계층과 서빙 계층으로 나눠 놓고, 기존 계층 재사용과 단일 지점 신설이 갈린 요건을 비교한다."
+index: false
 ---
 
 # 같은 문제를 회사마다 다른 층에서 푼다

@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "InnoDB의 클러스터링 인덱스, MVCC, 데드락 감지, 버퍼 풀과 리두 로그, 플러시 설정 변수가 각각 어떻게 동작하는지 설명한다."
+index: false
 ---
 
 # InnoDB 스토리지 엔진 아키텍처

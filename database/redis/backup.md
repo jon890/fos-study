@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "Redis의 RDB 스냅샷과 AOF가 유실 범위와 복구 속도에서 어떻게 다른지 비교하고, 클러스터의 해시 슬롯, 장애 복구, 해시 태그 사용 조건을 설명한다."
+index: false
 ---
 
 # Redis 영속성과 클러스터

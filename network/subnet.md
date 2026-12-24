@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "IP 주소의 네트워크 부분과 호스트 부분, CIDR /24 표기의 뜻, 서브넷을 나누는 이유인 보안 분리와 브로드캐스트 축소, 관리 편의를 설명한다."
+index: false
 ---
 
 # IP Subnet

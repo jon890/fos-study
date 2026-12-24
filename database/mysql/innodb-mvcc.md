@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "InnoDB MVCC의 버전 체인과 Read View 가시성 판단, 일관 읽기와 현재 읽기의 차이, Undo와 Redo 로그가 크래시 복구에서 맡는 역할을 설명한다."
+index: false
 ---
 
 # InnoDB MVCC 완전 분석: Undo Log, Read View, 잠금, 그리고 Crash Recovery까지

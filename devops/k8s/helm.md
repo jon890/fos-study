@@ -3,6 +3,7 @@ tags: [입문, study]
 series: "백엔드 개발자를 위한 쿠버네티스 기본기"
 seriesOrder: 6
 description: "Helm의 차트 구조, 값 우선순위, 배열이 병합되지 않고 교체되는 규칙, 주요 명령과 subchart를 설명하고 오타 난 값이 빈 문자열이 되는 함정을 짚는다."
+index: false
 ---
 
 # Helm: 쿠버네티스 YAML 의 패키지 매니저이자 템플릿 엔진

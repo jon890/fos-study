@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "InnoDB B+Tree 인덱스의 구조와 좌측 접두사 규칙, 인덱스를 타지 못하는 쿼리 패턴, 슬로우 쿼리 진단 순서를 요약하고 상세 문서로 안내한다."
+index: false
 ---
 
 # MySQL / InnoDB 인덱스 허브

@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "Redis 운영에서 보는 처리량 기준, 메모리 사용률 임계값, eviction 정책, 모니터링 지표와 OOM, 복제 지연, 장애 전환의 대응 명령을 모은다."
+index: false
 ---
 
 # Redis 운영 가이드

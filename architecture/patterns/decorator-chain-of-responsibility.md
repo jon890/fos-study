@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "Decorator와 Chain of Responsibility를 결과를 누적 변환하는지, 중간에 끝날 수 있는지로 구별하고 슬롯 당첨 계산에 Decorator를 고른 이유를 설명한다."
+index: false
 ---
 
 # Decorator & Chain of Responsibility: 행동을 체인으로 조립하는 두 가지 방식

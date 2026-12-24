@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "@Transactional이 내부 호출과 private 메서드에서 적용되지 않는 이유, 지연 로딩 예외, 잠금 안의 외부 호출 같은 실수를 코드로 보여준다."
+index: false
 ---
 
 # Spring Data JPA 트랜잭션 흔한 실수들

@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "OpenSearch가 라우팅 값의 해시로 샤드를 정하기 때문에 프라이머리 샤드 수를 바꿀 수 없는 이유와 Split, Shrink, 재색인의 제약을 설명한다."
+index: false
 ---
 
 # OpenSearch의 샤딩: 개념, 공식, 실무 가이드

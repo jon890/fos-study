@@ -3,6 +3,7 @@ tags: ["LLM 서빙", "GPU", "추론 최적화", study]
 series: "GPU 로 LLM 서빙하기"
 seriesOrder: 6
 description: "LLM의 prefill과 decode가 GPU에서 서로 다른 병목을 갖는 이유를 Llama 70B의 연산 강도 계산으로 설명하고 KV cache의 메모리 비용을 따진다."
+index: false
 ---
 
 # GPU로 LLM을 서빙한다는 것: 백엔드 개발자를 위한 추론 서빙의 원리

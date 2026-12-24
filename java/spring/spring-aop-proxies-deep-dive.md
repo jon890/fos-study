@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "JDK Dynamic Proxy와 CGLIB가 프록시를 만드는 방식, 내부 호출과 final 메서드에 Advice가 적용되지 않는 이유와 우회 방법을 설명한다."
+index: false
 ---
 
 # Spring AOP와 프록시 심층 분석: JDK Dynamic Proxy, CGLIB, ByteBuddy까지

@@ -3,6 +3,7 @@ categories: [database]
 tags: [심화, study]
 thumbnail: ./images/hnsw-deep-dive-thumbnail.jpg
 description: "HNSW의 M, ef_construction, ef_search가 recall, 메모리, 속도에 주는 영향과 제품마다 필터 처리와 성능이 다른 이유를 공개 자료로 설명한다."
+index: false
 ---
 
 # HNSW 심화: 파라미터 튜닝과 구현체별 성능 차이

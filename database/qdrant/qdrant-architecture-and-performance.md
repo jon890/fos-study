@@ -2,6 +2,7 @@
 categories: [AI]
 tags: [입문, study]
 description: "Qdrant가 Milvus의 etcd, 메시지 큐, 오브젝트 스토리지 역할을 단일 바이너리에 담은 구조와 self-host에서 샤드 수가 고정되는 제약을 확인한다."
+index: false
 ---
 
 # Qdrant 벡터 데이터베이스 입문: "컴포넌트가 단순하다"는 게 정확히 뭔가

@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "캐시 스탬피드, 분산 락, Lua를 함께 써야 하는 상황과 Cluster의 CROSSSLOT, hot key와 big key, Redis 장애 시 폴백을 장애 증상별 문서로 연결해 안내한다."
+index: false
 ---
 
 # Redis 고급 패턴 허브: 여러 문서를 꿰어 읽는 법

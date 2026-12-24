@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "Bounded Context와 Aggregate 같은 DDD 전략, 전술 패턴을 JPA 구현 기준과 함께 설명하고, 레거시에 ACL과 Strangler Fig로 점진 도입하는 순서를 정한다."
+index: false
 ---
 
 # DDD와 도메인 모델링: 시니어 백엔드 관점의 전술/전략 패턴 실전 가이드

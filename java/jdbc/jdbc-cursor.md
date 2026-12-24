@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "JDBC 커서가 한 줄씩 읽는 원리와 MVCC 스냅샷, 긴 배치의 Undo 누적과 커넥션 점유 위험, 페이징 방식과의 선택 기준을 설명한다."
+index: false
 ---
 
 # Batch와 JdbcCursor

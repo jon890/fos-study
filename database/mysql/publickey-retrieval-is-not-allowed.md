@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "MySQL 8의 caching_sha2_password 인증에서 Public Key Retrieval is not allowed 오류가 나는 조건과 TLS를 강제하는 운영 환경에서는 왜 드문지 설명한다."
+index: false
 ---
 
 # PublicKeyRetrieval is not allowed!

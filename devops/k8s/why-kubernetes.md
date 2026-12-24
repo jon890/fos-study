@@ -4,6 +4,7 @@ series: "백엔드 개발자를 위한 쿠버네티스 기본기"
 seriesOrder: 1
 thumbnail: ./images/why-kubernetes-thumbnail.jpg
 description: "jar를 서버에 올리던 배포 방식의 한계에서 출발해 컨테이너, 클러스터 구성 요소, 선언형 배포로의 전환과 쿠버네티스가 풀지 못하는 문제를 설명한다."
+index: false
 ---
 
 # 컨테이너와 쿠버네티스가 필요한 이유: jar 를 서버에 올리던 사람의 관점에서

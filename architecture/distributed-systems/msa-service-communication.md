@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "서비스 간 데이터를 최신성과 변경 빈도에 따라 동기 호출과 이벤트로 나누고, 키만 담은 이벤트로 Redis 캐시를 무효화하는 하이브리드 설계를 설명한다."
+index: false
 ---
 
 # MSA 서비스 간 통신: Redis [Cache-Aside](../../database/redis/cache-aside.md) × Kafka 이벤트 하이브리드 설계

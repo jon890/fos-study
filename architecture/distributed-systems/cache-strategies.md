@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "Look-Aside, Read-Through, Write-Through, Write-Behind 등 캐시 읽기와 쓰기 전략을 비교하고 Cold Start, Stale Data, Stampede 대응책을 설명한다."
+index: false
 ---
 
 # 캐시 설계 전략 총정리

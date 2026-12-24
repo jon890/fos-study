@@ -2,6 +2,7 @@
 thumbnail: ./images/llm-tool-calling-agent-workflow-thumbnail.jpg
 tags: [study]
 description: "처방 재발송 예시로 도구 레지스트리, 인자의 구조와 의미 검증, 권한 확인, 부작용 도구의 재시도 제한, 감사 로그를 Spring 기반으로 설계한다."
+index: false
 ---
 
 # LLM Tool Calling과 Agent Workflow 설계

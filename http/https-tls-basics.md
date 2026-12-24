@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "TLS 1.3 핸드셰이크와 키 합의, 인증서 검증 항목, TLS 종료 위치를 고르는 기준과 curl, openssl로 외부에서 검증하는 방법을 RFC 근거로 설명한다."
+index: false
 ---
 
 # HTTPS와 TLS: 핸드셰이크, 인증서, 종료 지점

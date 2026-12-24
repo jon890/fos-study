@@ -3,6 +3,7 @@ tags: [study]
 series: "GPU 로 LLM 서빙하기"
 seriesOrder: 4
 description: "여러 추론 프로세스가 GPU 한 장을 나눠 쓸 때 time-slicing과 MPS의 동작과 장애 격리 차이를 설명하고 MPS를 켤 조건을 따진다."
+index: false
 ---
 
 # 한 GPU 를 여러 프로세스가 나눠 쓰기: Time-Slicing 과 MPS

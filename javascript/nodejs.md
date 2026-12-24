@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "V8의 실행 흐름과 JVM 대비 강점을 요약하고 CPU 작업, 힙에 오래 남는 큰 객체, JSON 처리, 메모리 누수 등 Node 운영 주의점을 정리한다."
+index: false
 ---
 
 # Node.js

@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "읽기가 많은 캐시에서 StampedLock 낙관적 읽기와 ReentrantReadWriteLock의 선택 기준을 재진입, 업그레이드, HashMap 재해시 위험과 함께 비교한다."
+index: false
 ---
 
 # StampedLock vs ReentrantReadWriteLock: 백엔드 동시성 제어의 실전 선택

@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "OpenSearch 애널라이저의 구성 단계와 nori 분해 모드, ngram과 edge_ngram의 용도 차이, 색인과 검색 분석기를 다르게 두는 이유를 설명한다."
+index: false
 ---
 
 # OpenSearch 검색 품질을 좌우하는 analyzer 구조: nori, ngram, tokenizer, token filter 제대로 이해하기

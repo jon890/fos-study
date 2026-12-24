@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "결제 수단 분기를 Strategy Pattern으로 없애는 과정을 Spring 빈 주입 예로 보이고, 분기가 팩토리로 옮겨 가는 실수와 패턴을 쓰지 않을 조건을 설명한다."
+index: false
 ---
 
 # Strategy Pattern: 분기문을 없애는 설계, 시니어 백엔드 인터뷰 핵심 패턴

@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "Kafka 4.3 기준으로 Broker와 KRaft Controller의 역할, Leader와 Follower 복제, ISR과 high watermark, 리더 장애 때의 선출 조건을 설명한다."
+index: false
 ---
 
 # Kafka 클러스터 아키텍처: Broker, KRaft Controller와 복제

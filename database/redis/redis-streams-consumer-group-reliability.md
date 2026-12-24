@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "Redis Streams 소비자 그룹에서 죽은 소비자의 미처리 메시지를 XAUTOCLAIM으로 회수하고 전달 횟수로 독약 메시지를 격리하며 트리밍 유실을 피하는 방법을 다룬다."
+index: false
 ---
 
 # Redis Streams 소비자 그룹 신뢰성: PEL, 재할당과 멱등성

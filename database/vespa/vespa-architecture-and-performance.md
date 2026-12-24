@@ -2,6 +2,7 @@
 categories: [AI]
 tags: [입문, study]
 description: "Vespa의 2단계 랭킹, 텐서 타입, 버킷 재분배를 Qdrant, Milvus와 비교하고 새 문법 3가지와 9단계 quick-start를 학습 비용의 근거로 든다."
+index: false
 ---
 
 # Vespa 아키텍처 입문: 왜 강력한데 학습 곡선이 가파른가

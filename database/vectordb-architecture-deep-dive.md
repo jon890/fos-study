@@ -2,6 +2,7 @@
 categories: [AI]
 tags: [심화, study]
 description: "OpenSearch, Milvus, Qdrant, Vespa, pgvector를 저장과 연산 분리, segment 확정 방식, 인덱스 폭, 필터링 구현의 같은 축으로 비교해 확장 한계를 따진다."
+index: false
 ---
 
 # 벡터 DB 5종, 아키텍처는 어떻게 다른가
