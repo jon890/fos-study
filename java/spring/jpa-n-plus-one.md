@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "JPA N+1이 생기는 조회 경로와 탐지 방법을 설명하고 Fetch Join, EntityGraph, Batch Fetching, DTO 조회를 상황별로 비교한다."
+index: false
 ---
 
 # JPA N+1: 발생 원인, 탐지와 해결 선택지

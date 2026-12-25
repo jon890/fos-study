@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "구조적 타이핑에서 UserId와 OrderId가 섞이는 문제를 브랜드 타입으로 막는 방법과 as 캐스팅을 생성 함수에만 두는 패턴을 설명한다."
+index: false
 ---
 
 # Typescript Brand Type (브랜드 타입)

@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "MySQL 복제 방식과 replica lag 원인, 쓰기 직후 읽기 라우팅, 샤딩 키 선택, 커넥션 풀과 온라인 DDL의 운영 위험을 정리한다."
+index: false
 ---
 
 # MySQL 복제와 샤딩: 시니어 백엔드 엔지니어를 위한 운영 실전 스터디

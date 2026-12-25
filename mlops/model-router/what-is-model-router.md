@@ -3,6 +3,7 @@ tags: ["Model Router", "LLM 서빙", "입문", study]
 series: "GPU 로 LLM 서빙하기"
 seriesOrder: 12
 description: "모델 라우터가 가리키는 모델 선택 계층과 인스턴스 선택 계층을 나누고, 관리형 라우터의 한계와 자체 구축으로 넘어가는 조건을 설명한다."
+index: false
 ---
 
 # Model Router 란 무엇인가

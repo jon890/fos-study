@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "write가 페이지 캐시까지만 보장하는 이유와 fsync, fdatasync, O_DIRECT의 차이를 설명하고 MySQL 커밋과 Java FileChannel.force에 연결한다."
+index: false
 ---
 
 # fsync: 리눅스 파일 동기화 시스템 콜

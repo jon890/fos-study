@@ -3,6 +3,7 @@ categories: [database]
 tags: [심화, study]
 thumbnail: ./images/03-cypher-constraints-query-plans-thumbnail.jpg
 description: "Neo4j의 유일성 제약, 벡터 인덱스의 SEARCH 절, EXPLAIN과 PROFILE로 GraphRAG 검색의 중복, 전체 스캔, 늦은 권한 필터를 점검한다."
+index: false
 ---
 
 # Cypher, 제약, 쿼리 계획으로 검색 안정화하기

@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "Project Loom의 연도별 흐름을 정리하고 OS 스레드 비용, 가상 스레드의 unmount와 remount, carrier 점유가 생기는 조건을 문답으로 설명한다."
+index: false
 ---
 
 # Virtual Thread와 Project Loom

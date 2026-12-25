@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "Redis Cluster의 16384 슬롯 샤딩, MOVED와 ASK의 차이, 노드 추가와 제거 순서, 페일오버 설정, 빅 키가 있을 때의 마이그레이션 위험을 설명한다."
+index: false
 ---
 
 # Redis Cluster 운영 실전: 16384 슬롯, 노드 토폴로지 변경, 페일오버

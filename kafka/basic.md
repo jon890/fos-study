@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "주문 이벤트 한 건을 따라가며 Topic, Partition, Offset, Segment를 설명하고 순서가 파티션 안에서만 보장되는 이유를 예시로 보인다."
+index: false
 ---
 
 # Kafka 기본 개념: Topic, Partition, Offset과 Segment

@@ -4,6 +4,7 @@ series: "백엔드 개발자를 위한 쿠버네티스 기본기"
 seriesOrder: 2
 thumbnail: ./images/declarative-api-reconcile-loop-thumbnail.jpg
 description: "kubectl apply가 etcd 저장에서 끝나는 이유를 spec과 status, level-triggered reconcile loop, 낙관적 잠금으로 설명하고 멈춘 단계를 찾는 순서를 제시한다."
+index: false
 ---
 
 # 선언형 API 와 reconcile loop: 쿠버네티스를 관통하는 단 하나의 원리

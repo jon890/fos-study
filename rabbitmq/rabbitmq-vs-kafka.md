@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "RabbitMQ 와 Kafka 를 메시지 보관 방식, ACK 와 offset commit, 라우팅, 순서 보장 기준으로 비교하고 워크로드별 선택 체크리스트를 제시한다."
+index: false
 ---
 
 # RabbitMQ vs Kafka: 백엔드 메시징 선택 기준과 실전 운영 관점

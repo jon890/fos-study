@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "Redis Pub/Sub의 유실 가능성과 Stream의 ACK 재처리를 비교하고, Stream이 정확히 한 번을 보장하지 않아 멱등 처리가 필요한 이유와 Kafka와의 선택 기준을 다룬다."
+index: false
 ---
 
 # Redis Pub/Sub & Stream

@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "Spring에서 Hexagonal과 Clean 구조의 경계를 Controller, UseCase, 도메인, 포트, 어댑터로 긋고, JPA 엔티티 분리와 도입 강도를 정하는 기준을 설명한다."
+index: false
 ---
 
 # Hexagonal / Clean Architecture를 Spring 백엔드에 적용하기

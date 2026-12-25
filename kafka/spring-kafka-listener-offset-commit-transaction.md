@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "DB 커밋 뒤에 오프셋을 커밋하는 순서를 AckMode별로 설명하고 manual ack의 유실 위험, processed_event 테이블로 중복을 거르는 방법을 다룬다."
+index: false
 ---
 
 # Spring Kafka 컨슈머 오프셋 커밋과 트랜잭션 정렬: AckMode, manual ack, 멱등 처리

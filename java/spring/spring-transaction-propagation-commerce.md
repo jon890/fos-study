@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "주문과 결제 코드로 REQUIRES_NEW, 자기 호출, rollbackOnly, AFTER_COMMIT의 함정을 설명하고 멱등성 키를 둘 트랜잭션 경계를 나눠 보인다."
+index: false
 ---
 
 # Spring 트랜잭션 전파, 커머스 주문/결제에서 실전으로 이해하기

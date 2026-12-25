@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "WebClient의 응답 버퍼 상한과 업로드 요청 크기 제한을 혼동했던 지점을 짚고, 상한을 올릴 때 동시 요청 수와 컨테이너 메모리를 함께 계산한다."
+index: false
 ---
 
 # WebClient가 큰 응답을 받으면 왜 죽는가: maxInMemorySize와 DataBufferLimitException

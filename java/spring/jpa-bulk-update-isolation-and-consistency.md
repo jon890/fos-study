@@ -2,6 +2,7 @@
 categories: [database]
 tags: [학습중, 카카오뱅크, 금융도메인, JPA, BulkUpdate, 트랜잭션격리, 잠금, 영속성컨텍스트, study]
 description: "변경 감지, JDBC batch, bulk update를 비교하고 벌크 뒤 남는 오래된 엔티티, 낙관적 잠금 우회, 잠금 순서와 데드락 대응을 설명한다."
+index: false
 ---
 
 # [학습중] JPA 벌크 변경과 트랜잭션 정합성

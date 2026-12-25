@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "RestClient의 등장 배경과 onStatus 오류 처리, Spring Boot가 클래스패스를 보고 HTTP 클라이언트 구현을 고르는 우선순위를 설명한다."
+index: false
 ---
 
 # RestClient

@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "InnoDB의 REPEATABLE READ에서도 Lost Update와 Write Skew가 생기는 경로를 SQL 시나리오로 보이고 도메인별 격리수준과 잠금 선택을 제시한다."
+index: false
 ---
 
 # MySQL 격리수준과 MVCC 심화: 표준을 벗어난 경계 케이스와 운영 선택의 기준

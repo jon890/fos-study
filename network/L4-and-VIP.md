@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "L4 로드 밸런서가 IP와 포트만 보고 트래픽을 분산하는 방식과 health check, VIP, 실제 서버(Real Server) 풀의 관계를 그림으로 설명한다."
+index: false
 ---
 
 # L4와 VIP(Virtual IP Address)

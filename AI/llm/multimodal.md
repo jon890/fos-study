@@ -4,6 +4,7 @@ seriesOrder: 10
 thumbnail: ./images/multimodal-thumbnail.jpg
 tags: [study]
 description: "멀티모달 LLM이 이미지를 읽는 구조를 vision encoder, projector, LLM으로 나눠 설명하고, early fusion과 cross-attention 방식, 활용 예와 주요 모델을 정리한다."
+index: false
 ---
 
 # 멀티모달 LLM (Multimodal Large Language Model)

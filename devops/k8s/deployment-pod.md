@@ -3,6 +3,7 @@ tags: [입문, study]
 series: "백엔드 개발자를 위한 쿠버네티스 기본기"
 seriesOrder: 4
 description: "Deployment는 버전 전환, ReplicaSet은 개수, Pod는 실행을 맡는 3층 구조를 설명하고 readiness와 liveness probe 구분, 종료 처리, resources 설정을 다룬다."
+index: false
 ---
 
 # Deployment · ReplicaSet · Pod: 배포가 굴러가는 3층 구조

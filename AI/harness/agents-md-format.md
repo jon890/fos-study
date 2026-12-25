@@ -2,6 +2,7 @@
 thumbnail: ./images/agents-md-format-thumbnail.jpg
 tags: [study]
 description: "agents.md에 적을 역할, 실행 명령, 코드 예시, 경계, 프로젝트 구조를 정리하고 Codex 같은 다른 에이전트에서도 같은 형식이 지침으로 작동하는지 설명한다."
+index: false
 ---
 
 # agents.md

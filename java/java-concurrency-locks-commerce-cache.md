@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "메뉴와 프로모션처럼 조회는 많고 변경은 드문 캐시에서 참조 교체, StampedLock, ReadWriteLock 가운데 무엇을 고를지 가정 상황으로 비교한다."
+index: false
 ---
 
 # Java 동시성 락 정리: 커머스 메뉴/프로모션 정책 캐시 갱신 관점

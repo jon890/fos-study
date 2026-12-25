@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "Cache-Aside에서 커밋 전 캐시 삭제가 옛 값을 다시 올리는 문제와 만료 순간의 stampede를 커밋 후 삭제, 지연 이중 삭제, 싱글 플라이트로 막는 방법을 설명한다."
+index: false
 ---
 
 # Redis Cache-Aside 패턴: 실전 백엔드 관점의 설계와 함정

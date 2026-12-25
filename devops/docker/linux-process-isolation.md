@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "리눅스 Namespace가 보이는 환경을 나누고 Cgroups가 CPU와 메모리를 제한하는 방식을 unshare 실습 명령과 함께 설명하고 Docker 실행 과정에 연결한다."
+index: false
 ---
 
 # 리눅의에서 프로세스를 격리시키는 방법

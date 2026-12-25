@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "CommonJS와 ESM의 로딩 방식 차이를 설명하고 Node.js 버전별 ESM 지원 과정과 상호운용성, 모듈 해석 규칙 때문에 도입이 늦어진 이유를 정리한다."
+index: false
 ---
 
 # CommonJS와 ECMAScript Modules

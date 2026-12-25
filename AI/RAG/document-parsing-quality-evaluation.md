@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "문서 파싱과 OCR 품질을 회귀 테스트, 정답 테스트, NED, docling-eval, LLM 판정의 층으로 놓고 각각이 못 보는 결함과 조합 원칙을 정한다."
+index: false
 ---
 
 # 문서 파싱 품질을 재는 방법의 스펙트럼

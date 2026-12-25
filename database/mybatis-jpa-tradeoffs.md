@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "MyBatis와 JPA가 자동화하는 범위를 비교하고, 레거시 스키마와 리포팅 쿼리, N+1, 캐시, 혼용 트랜잭션에서 어느 도구를 고를지 기준을 제시한다."
+index: false
 ---
 
 # MyBatis와 JPA/Hibernate 트레이드오프: 레거시 백엔드를 다루는 시니어 관점

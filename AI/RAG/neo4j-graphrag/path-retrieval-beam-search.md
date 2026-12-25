@@ -2,6 +2,7 @@
 categories: [database]
 tags: [심화, study]
 description: "3홉 탐색에서 후보 경로가 수천만 건으로 늘어난 발표 사례를 바탕으로, 홉마다 상위 후보만 남기는 Beam search와 선호 경로 가산점을 설명한다."
+index: false
 ---
 
 # Beam search로 GraphRAG 경로 폭발을 제한하기

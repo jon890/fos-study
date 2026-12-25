@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "SQS 컨슈머가 병렬로 도는 상황을 가정해 InnoDB 잠금 종류와 교착 로그 읽는 법, 역순 잠금과 Gap Lock 패턴, 재시도와 설계 대응을 설명한다."
+index: false
 ---
 
 # MySQL 데드락 실전 분석: SQS 컨슈머 환경에서 InnoDB 락 읽기

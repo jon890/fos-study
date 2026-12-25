@@ -1,6 +1,7 @@
 ---
 tags: [study]
 description: "TypeScript 6.0에서 바뀐 기본값과 제거된 옵션, 새 추론 동작을 Go로 다시 쓰는 7.0 전환 관점에서 정리하고 마이그레이션 순서를 안내한다."
+index: false
 ---
 
 # TypeScript 6.0: 마지막 JS 컴파일러, 그리고 Go로 가는 다리
