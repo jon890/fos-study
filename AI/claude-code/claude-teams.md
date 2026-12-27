@@ -168,4 +168,4 @@ PR이 생성되면 코드 리뷰, 보안 검토, 테스트 커버리지 분석�
 
 ## 관련 문서
 
-- [Claude Code 스킬 시스템](./claude-code-skill-system.md)
+- [Claude Code 스킬 공식 문서](https://code.claude.com/docs/en/skills)

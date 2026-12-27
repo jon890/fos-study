@@ -110,4 +110,4 @@ dooray-cli 는 업무를 `dooray://<조직 ID>/tasks/<업무 ID>` 형태의 deep
 - TTL 캐시와 변경 후 무효화
 
 이렇게 만든 CLI를, 반복 작업을 절차로 고정한 skill이 호출하면 업무 자동화가 한 단계 더 매끄러워진다.
-skill로 절차를 고정하는 쪽은 [Claude Code의 Skill 시스템](../claude-code/claude-code-skill-system.md)에서 다룬다.
+skill로 절차를 고정하는 쪽은 [Claude Code 스킬 공식 문서](https://code.claude.com/docs/en/skills)에서 다룬다.
