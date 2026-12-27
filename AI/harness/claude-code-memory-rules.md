@@ -144,4 +144,4 @@ Hook은 셸 명령으로 실행되고, Claude가 무엇을 하기로 결정하�
 
 - [Claude Code 공식 문서 — 메모리](https://code.claude.com/docs/ko/memory)
 - [Claude Code를 5주 더 쓴 결과: 스킬·CLAUDE.md를 키워가는 방식](../claude-code/claude-code-usage-reflection-2.md)
-- [Claude Code의 Skill 시스템](../claude-code/claude-code-skill-system.md)
+- [Claude Code 스킬 공식 문서](https://code.claude.com/docs/en/skills)

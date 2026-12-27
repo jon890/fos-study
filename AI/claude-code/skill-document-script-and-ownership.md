@@ -7,7 +7,7 @@ description: "스킬 문서에 반복되던 셸 레시피를 스크립트로 내
 
 스킬을 오래 쓰다 보면 `SKILL.md` 는 두 방향으로 부푼다.
 매 실행마다 같은 셸 레시피가 본문에 들어 있고, 같은 규칙이 여러 절에 조금씩 다른 말로 반복된다.
-이 글은 [Claude Code 스킬 시스템](./claude-code-skill-system.md)에서 소개한 스킬 문서를 오래 유지하기 위한 두 가지 원칙을 정리한다.
+이 글은 [Claude Code 스킬](https://code.claude.com/docs/en/skills) 문서를 오래 유지하기 위한 두 가지 원칙을 정리한다.
 하나는 반복 실행을 스크립트로 내리는 것이고, 다른 하나는 같은 지시를 한 곳에서만 소유하게 하는 것이다.
 
 사례는 모두 공개 저장소 [fos-skills](https://github.com/jon890/fos-skills)의 커밋 이력에서 가져왔다.

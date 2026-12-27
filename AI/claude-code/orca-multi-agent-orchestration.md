@@ -37,7 +37,7 @@ AI 코딩 에이전트를 한 번쯤 써 본 개발자를 독자로 생각하고
 7. 한계와 비용
 8. 따라 해 보기
 
-스킬이 무엇인지는 [Claude Code의 Skill 시스템 - 개발자를 위한 AI 자동화의 새로운 차원](./claude-code-skill-system.md)에, Claude Code 안에서 에이전트 여럿을 부르는 기능은 [Claude Code Teams의 멀티 에이전트 구조](./claude-teams.md)에 따로 정리했다.
+스킬이 무엇인지는 [Claude Code 스킬 공식 문서](https://code.claude.com/docs/en/skills)에 있고, Claude Code 안에서 에이전트 여럿을 부르는 기능은 [Claude Code Teams의 멀티 에이전트 구조](./claude-teams.md)에 따로 정리했다.
 이 글은 그 위에서 여러 에이전트를 사람 한 명이 굴리는 방법을 다룬다.
 
 ## Orca 를 써 보다
