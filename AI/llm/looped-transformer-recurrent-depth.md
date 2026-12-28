@@ -1,6 +1,7 @@
 ---
 tags: [심화, LLM, Transformer, study]
 description: "같은 층을 여러 번 실행해 파라미터를 늘리지 않고 계산만 깊게 하는 루프 트랜스포머의 원리를 설명한다. 메모리와 계산량이 어떻게 달라지는지, 더 돌리면 왜 나빠지기도 하는지, 2026년 12월에 나온 모델들의 수치를 원문으로 확인해 정리한다."
+thumbnail: ./images/looped-transformer-recurrent-depth-thumbnail.png
 ---
 
 # 루프 트랜스포머는 파라미터를 늘리지 않고 어떻게 더 깊이 계산하는가

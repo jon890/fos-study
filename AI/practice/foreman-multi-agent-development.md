@@ -1,6 +1,7 @@
 ---
 tags: [study, insights]
 description: "AI 에이전트 여럿에게 개발을 나눠 맡기고 PR 머지와 뒷정리까지 챙기는 스킬 foreman 이 하는 일, 두 주 동안 써 본 결과와 배운 것을 소개한다."
+thumbnail: ./images/foreman-multi-agent-development-thumbnail.png
 ---
 
 # AI 에이전트 여럿에게 개발을 맡기고 머지까지 끝내는 작업반장, foreman
