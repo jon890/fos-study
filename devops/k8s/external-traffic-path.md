@@ -1,7 +1,7 @@
 ---
 series: "API Gateway를 제거하고 쿠버네티스로 직접 노출하기"
 seriesOrder: 1
-thumbnail: ./images/external-traffic-path-thumbnail.jpg
+thumbnail: ./images/external-traffic-path-thumbnail.png
 tags: [study]
 description: "LoadBalancer, Ingress Controller, Service를 거치는 외부 요청 경로를 정리하고, 내부 도구 노출을 막으려 controller를 내부용과 외부용으로 나눈 이유를 다룬다."
 ---

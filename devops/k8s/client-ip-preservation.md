@@ -2,7 +2,7 @@
 tags: [심화, study]
 series: "API Gateway를 제거하고 쿠버네티스로 직접 노출하기"
 seriesOrder: 6
-thumbnail: ./images/client-ip-preservation-thumbnail.jpg
+thumbnail: ./images/client-ip-preservation-thumbnail.png
 description: "IP whitelist가 443에서만 뚫린 원인이 TCP 패스스루로 사라진 X-Forwarded-For와 externalTrafficPolicy Cluster의 SNAT이 겹친 것임을 로그로 확인한다."
 ---
 
