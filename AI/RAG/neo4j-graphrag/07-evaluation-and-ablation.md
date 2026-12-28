@@ -1,7 +1,7 @@
 ---
 categories: [database]
 tags: [심화, study]
-thumbnail: ./images/07-evaluation-and-ablation-thumbnail.jpg
+thumbnail: ./images/07-evaluation-and-ablation-thumbnail.png
 description: "GraphRAG를 구축 품질, 후보 회수, 컨텍스트 조립, 권한으로 나눠 재고 벡터 전용 등 네 구성의 제거 실험으로 도입 여부를 정하는 평가 설계다."
 index: false
 ---
