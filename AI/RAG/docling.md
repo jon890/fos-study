@@ -1,7 +1,7 @@
 ---
 series: "AI 서빙 인프라: GPU부터 문서 파싱까지"
 seriesOrder: 8
-thumbnail: ./images/docling-thumbnail.jpg
+thumbnail: ./images/docling-thumbnail.png
 tags: [study]
 description: "Docling을 GPU 서비스로 운영하며 threaded 파이프라인 옵션이 예외 없이 무시된 문제, OCR 플러그인이 base를 덮어 업스트림 개선을 놓친 문제를 확인했다."
 ---

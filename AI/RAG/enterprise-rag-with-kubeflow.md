@@ -1,5 +1,5 @@
 ---
-thumbnail: ./images/enterprise-rag-with-kubeflow-thumbnail.jpg
+thumbnail: ./images/enterprise-rag-with-kubeflow-thumbnail.png
 tags: [study]
 description: "Kubeflow, Milvus, LLaMA 3로 만든 문서 챗봇 사례에서 마크다운 변환, 메타데이터 점수 필터, 청크 크기와 Top-K 조정을 옮겨 적었다."
 index: false
