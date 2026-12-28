@@ -1,6 +1,6 @@
 ---
 tags: [tasks, insights]
-thumbnail: ./images/observability-to-error-triage-loop-thumbnail.jpg
+thumbnail: ./images/observability-to-error-triage-loop-thumbnail.png
 description: "지표와 요청 ID 를 만든 뒤 주간 오류를 원인별로 분류하면서, 100건만 보이던 요약과 검증 인스턴스 로그 혼입처럼 정상처럼 보인 집계 오류를 대조로 찾았다."
 ---
 
