@@ -1,5 +1,5 @@
 ---
-thumbnail: ./images/harness-engineering-practice-thumbnail.jpg
+thumbnail: ./images/harness-engineering-practice-thumbnail.png
 tags: [study, insights]
 description: "작업 누락과 문서 불일치를 겪으며 계획 검토와 문서 검증 에이전트를 둔 4인 팀 파이프라인을 만든 과정, 실제로 잡아낸 오류, 역할별 모델 선택 이유를 기록한다."
 ---

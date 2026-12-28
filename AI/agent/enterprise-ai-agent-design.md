@@ -1,5 +1,5 @@
 ---
-thumbnail: ./images/enterprise-ai-agent-design-thumbnail.jpg
+thumbnail: ./images/enterprise-ai-agent-design-thumbnail.png
 tags: [study]
 description: "엔터프라이즈 에이전트의 자율성, 도구 노출, 네 층의 메모리, context 예산, 비용 가드, trace와 평가, 권한 경계를 백엔드 설계 관점에서 정한다."
 index: false

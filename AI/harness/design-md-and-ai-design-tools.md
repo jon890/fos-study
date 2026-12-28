@@ -1,5 +1,5 @@
 ---
-thumbnail: ./images/design-md-and-ai-design-tools-thumbnail.jpg
+thumbnail: ./images/design-md-and-ai-design-tools-thumbnail.png
 tags: [study]
 description: "DESIGN.md, Stitch, Claude Design을 비교하고, 블로그 리디자인에 Claude Design을 6주 쓰면서 토큰 정의가 두 곳에 생기지 않도록 DESIGN.md를 보류한 이유를 밝힌다."
 ---
