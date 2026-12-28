@@ -19,7 +19,7 @@ description: fos-study의 기존 Markdown 글을 frontmatter의 series와 series
 번호가 붙은 글은 파일명 순서를 우선 참고한다. 번호가 없는 글은 내용의 선행 관계를 직접 확인한다.
 
 ```bash
-python3 .claude/skills/series-organizer/scripts/scan_series.py --json <폴더>
+node .claude/skills/series-organizer/scripts/scan_series.ts --json <폴더>
 ```
 
 저장소 전체를 살펴볼 때만 `--root .`을 사용한다. 스캔 결과의 강도는 후보 탐색용이며 자동 적용 근거가 아니다.
@@ -37,13 +37,13 @@ python3 .claude/skills/series-organizer/scripts/scan_series.py --json <폴더>
 먼저 dry-run으로 실제 diff를 확인한다.
 
 ```bash
-python3 .claude/skills/series-organizer/scripts/apply_series.py --dry-run <매핑.json>
+node .claude/skills/series-organizer/scripts/apply_series.ts --dry-run <매핑.json>
 ```
 
 본문과 기존 frontmatter가 보존됐으면 같은 매핑을 실제 적용한다.
 
 ```bash
-python3 .claude/skills/series-organizer/scripts/apply_series.py <매핑.json>
+node .claude/skills/series-organizer/scripts/apply_series.ts <매핑.json>
 ```
 
 적용 뒤에는 변경된 글의 frontmatter와 첫 H1을 확인하고, 프로젝트 문체 검사와 `fos-skills:docs-audit` 2단계의 링크 검사를 실행한다. 블로그 push까지 요청받았다면 [blog-post-writer](../blog-post-writer/SKILL.md)의 5단계 미리보기를 사용자에게 보인 뒤 push한다.
