@@ -1,3 +1,8 @@
+---
+title: Neo4j GraphRAG
+description: 관계를 따라가며 원문 근거를 찾는 검색 도구를 만드는 연재
+---
+
 # Neo4j GraphRAG로 에이전트 컨텍스트 제공자 만들기
 
 이 시리즈의 목표는 지식 그래프를 많이 만드는 것이 아니다.

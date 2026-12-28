@@ -1,6 +1,9 @@
-# Vespa
+---
+title: Vespa
+description: 텐서를 직접 다루는 검색 엔진의 구조
+---
 
-대규모 서빙·검색 엔진 Vespa 학습 기록. 텐서·벡터를 1급으로 지원한다.
+# Vespa
 
 ## 글
 

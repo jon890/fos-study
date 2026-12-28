@@ -1,6 +1,9 @@
-# RAG (Retrieval-Augmented Generation)
+---
+title: RAG
+description: 문서를 찾아 답의 근거로 쓰는 검색 구조와 평가
+---
 
-RAG 파이프라인 구성 요소 학습 기록. 임베딩·벡터 검색·알고리즘·실제 사례.
+# RAG (Retrieval-Augmented Generation)
 
 ## 개념
 

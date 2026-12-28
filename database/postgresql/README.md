@@ -1,6 +1,9 @@
-# PostgreSQL
+---
+title: PostgreSQL
+description: 실행 계획 읽기와 TimescaleDB 청크, 병렬 쿼리
+---
 
-PostgreSQL 운영과 실행 구조 학습 기록.
+# PostgreSQL
 
 ## 글
 

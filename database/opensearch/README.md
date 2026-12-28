@@ -1,6 +1,9 @@
-# OpenSearch
+---
+title: OpenSearch
+description: 매핑과 분석기, 쿼리 성능과 RAG 검색
+---
 
-OpenSearch(ElasticSearch 포크) 학습 기록. 매핑·샤딩·쿼리·RAG 검색 적용 주제.
+# OpenSearch
 
 ## 입문
 

@@ -1,3 +1,8 @@
+---
+title: Kubernetes
+description: 기본기부터 API Gateway 를 없애고 직접 노출하기까지
+---
+
 # Kubernetes
 
 쿠버네티스 학습·운영 기록. 두 개의 시리즈로 나뉜다.
