@@ -1,7 +1,7 @@
 ---
 categories: [AI]
 tags: [심화, LLM, Transformer, study]
-thumbnail: ./images/transformer-from-tokens-to-logits-thumbnail.jpg
+thumbnail: ./images/transformer-from-tokens-to-logits-thumbnail.png
 description: "토큰이 벡터가 되어 Q, K, V 어텐션과 FFN을 거쳐 다음 토큰 확률이 되는 계산을 따라가고, KV cache, GQA, FlashAttention이 서빙 비용을 바꾸는 방식을 설명한다."
 index: false
 ---

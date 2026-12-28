@@ -1,5 +1,5 @@
 ---
-thumbnail: ./images/claude-code-usage-reflection-thumbnail.jpg
+thumbnail: ./images/claude-code-usage-reflection-thumbnail.png
 tags: [study, insights]
 description: "Claude Code를 11일간 쓴 549 메시지와 42 세션 데이터를 분석해 방향 이탈 21건, cmux와 tmux 혼동, CI를 깨는 변경이 반복된 원인과 대응을 정리한다."
 ---

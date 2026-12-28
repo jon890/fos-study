@@ -1,5 +1,5 @@
 ---
-thumbnail: ./images/vector-search-algorithms-thumbnail.jpg
+thumbnail: ./images/vector-search-algorithms-thumbnail.png
 tags: [study]
 description: "전수 비교 kNN이 느린 이유에서 ANN과 HNSW의 계층 탐색, 세 가지 파라미터, 메모리에 올라가는 데이터와 줄이는 방법까지 설명한다."
 index: false

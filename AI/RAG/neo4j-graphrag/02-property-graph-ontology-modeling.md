@@ -1,7 +1,7 @@
 ---
 categories: [database]
 tags: [심화, study]
-thumbnail: ./images/02-property-graph-ontology-modeling-thumbnail.jpg
+thumbnail: ./images/02-property-graph-ontology-modeling-thumbnail.png
 description: "RDF와 OWL 대신 Neo4j 속성 그래프를 고르고, 질문 경로에 필요한 노드와 관계만 두며 권한과 출처를 Document와 Chunk에 두는 모델을 정한다."
 index: false
 ---

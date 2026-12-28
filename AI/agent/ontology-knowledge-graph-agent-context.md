@@ -1,7 +1,7 @@
 ---
 categories: [AI]
 tags: [심화, study]
-thumbnail: ./images/ontology-knowledge-graph-agent-context-thumbnail.jpg
+thumbnail: ./images/ontology-knowledge-graph-agent-context-thumbnail.png
 description: "지식그래프에서 클래스와 관계 계약, 비슷한 표현의 동일 개체 판정, 주장과 근거 저장, 벡터 RAG와 같은 조건에서 비교하는 평가를 설계한다."
 index: false
 ---

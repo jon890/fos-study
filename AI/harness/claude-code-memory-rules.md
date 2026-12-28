@@ -1,5 +1,5 @@
 ---
-thumbnail: ./images/claude-code-memory-rules-thumbnail.jpg
+thumbnail: ./images/claude-code-memory-rules-thumbnail.png
 tags: [study]
 description: "링크만 건 규칙 파일이 읽히지 않던 문제에서 .claude/rules의 자동 로드를 확인하고, 자가 점검을 형식적으로 넘겨 깨진 링크를 만든 경험으로 hook이 필요한 경계를 정한다."
 ---

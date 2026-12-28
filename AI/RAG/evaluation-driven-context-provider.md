@@ -1,7 +1,7 @@
 ---
 categories: [database]
 tags: [심화, study]
-thumbnail: ./images/evaluation-driven-context-provider-thumbnail.jpg
+thumbnail: ./images/evaluation-driven-context-provider-thumbnail.png
 description: "RAG 구성요소를 고르기 전에 LLM에 근거를 넘기는 컨텍스트 제공자의 목표를 정하고, 후보 검색, 조립, 생성 경계별 평가에서 구성을 역으로 정한다."
 index: false
 ---

@@ -1,6 +1,6 @@
 ---
 tags: [심화, study]
-thumbnail: ./images/forwarded-headers-and-remote-ip-thumbnail.jpg
+thumbnail: ./images/forwarded-headers-and-remote-ip-thumbnail.png
 description: "쿠버네티스 배포 후 X-Forwarded-For가 사라져 내부 호출이 차단됐다. 원인은 NATIVE로 자동 적용된 전달 헤더 전략과 RemoteIpValve였다."
 ---
 

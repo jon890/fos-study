@@ -1,7 +1,7 @@
 ---
 series: "API Gateway를 제거하고 쿠버네티스로 직접 노출하기"
 seriesOrder: 5
-thumbnail: ./images/ingress-nginx-operations-thumbnail.jpg
+thumbnail: ./images/ingress-nginx-operations-thumbnail.png
 tags: [study]
 description: "외부용 ingress controller를 추가하며 class로 격리되지 않는 webhook을 끄고, whitelist와 podAntiAffinity를 걸고, 메모리 사용량을 측정해 사양을 판단한다."
 ---

@@ -1,7 +1,7 @@
 ---
 categories: [database]
 tags: [심화, study]
-thumbnail: ./images/04-knowledge-graph-builder-thumbnail.jpg
+thumbnail: ./images/04-knowledge-graph-builder-thumbnail.png
 description: "Neo4j GraphRAG의 실험적 KG Builder 파이프라인에서 schema 안내와 자동 개체 병합이 보장하지 못하는 것과 근거 검증을 끼울 단계를 살핀다."
 index: false
 ---
