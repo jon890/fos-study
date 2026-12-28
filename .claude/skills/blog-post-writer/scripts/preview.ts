@@ -22,7 +22,8 @@ import { accessSync, constants, globSync, mkdirSync, readFileSync, statSync } fr
 import { homedir } from "node:os";
 import path from "node:path";
 
-const SHOW_PREVIEW_PATTERN = "plugins/cache/*/nhn-dev/*/skills/content-preview/scripts/show-preview.ts";
+// content-preview 는 플러그인마다 두는 폴더가 다르다.
+const SHOW_PREVIEW_PATTERN = "plugins/cache/*/{nhn-dev,fos-skills}/*/{skills,export-only-skills}/content-preview/scripts/show-preview.ts";
 const DIAGRAMS = "document.querySelectorAll('.mermaid')";
 
 /** 종료 코드를 정해 스크립트를 끝내는 오류. 부른 명령이 이미 오류를 찍었으면 메시지를 비운다. */
@@ -110,10 +111,21 @@ class PreviewTab {
   }
 }
 
+/** 따로 설치한 browser-driver 가 없으면 show-preview.ts 와 같은 플러그인에 든 것을 쓴다. */
+function findBrowserDriver(showPreview: string): string {
+  const candidates = [
+    process.env.BROWSER_DRIVER_PATH || path.join(homedir(), ".claude/scripts/browser-driver"),
+    path.resolve(path.dirname(showPreview), "../../../skills/browser/browser-driver/browser_driver.ts"),
+  ];
+  const driver = candidates.find(isExecutable);
+  if (!driver) throw new ExitError(2, `browser-driver 가 없다: ${candidates.join(", ")}`);
+  return driver;
+}
+
 function openTab(html: string): PreviewTab {
-  runScript(findShowPreview(), [html]);
-  const driver = process.env.BROWSER_DRIVER_PATH || path.join(homedir(), ".claude/scripts/browser-driver");
-  if (!isExecutable(driver)) throw new ExitError(2, `browser-driver 가 없다: ${driver}`);
+  const showPreview = findShowPreview();
+  runScript(showPreview, [html]);
+  const driver = findBrowserDriver(showPreview);
   const tabIdFile = `${html}.tabid`;
   if (!isFile(tabIdFile)) {
     throw new ExitError(2, "탭 id 가 없다. 기본 브라우저로 열렸으면 Mermaid 는 화면에서 직접 본다.");

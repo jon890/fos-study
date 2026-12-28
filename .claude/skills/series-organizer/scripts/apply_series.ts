@@ -90,7 +90,7 @@ function validate(mapping: Array<Partial<SeriesItem>>): string[] {
       if (!Object.hasOwn(item, key)) errors.push(`item ${index}: '${key}' 키 누락`);
     }
     const order = item.seriesOrder ?? null;
-    if (order !== null && (!Number.isInteger(order) || order < 0)) {
+    if (Object.hasOwn(item, "seriesOrder") && (order === null || !Number.isInteger(order) || order < 0)) {
       errors.push(`item ${index}: seriesOrder 는 0 이상 정수여야 함 (got ${quoted(order)})`);
     }
     if (typeof item.series === "string" && item.series.includes("\n")) {

@@ -77,7 +77,7 @@ description: 업무 경험이나 기술 학습 내용을 fos-study의 공개 블
 
 ```bash
 POST=database/postgresql/docker-parallel-query-dev-shm.md   # 검사할 글
-KOREAN_CHECK_DIR=$(printf '%s\n' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"/plugins/cache/*/nhn-dev/*/skills/korean-check | sort -V | tail -1)
+KOREAN_CHECK_DIR=$(find "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/plugins/cache" -type d -path '*skills/korean-check' | sort -V | tail -1)
 node "$KOREAN_CHECK_DIR/scripts/check.ts" "$POST"
 ```
 
