@@ -1,5 +1,5 @@
 ---
-thumbnail: ./images/llm-evaluation-framework-thumbnail.jpg
+thumbnail: ./images/llm-evaluation-framework-thumbnail.png
 tags: [study]
 description: "LLM 기능의 품질 저하를 잡기 위해 골든셋, 카테고리별 회귀 점검, 사람 라벨로 검증한 judge, 불확실 구간 사람 검수를 하나의 순환으로 설계한다."
 index: false
