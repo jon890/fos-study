@@ -16,7 +16,7 @@ description: "슬롯마다 손으로 하던 에셋 동기화를 API 한 번의 �
 이 기능이 떠오른 배경엔 구체적인 운영 마찰이 있었다.
 
 - **슬롯 수가 많다**: 신규 슬롯이 추가될 때마다 관리자가 한 슬롯씩 동기화 버튼을 눌러야 했다
-- **에셋 유형이 다르다**: 슬롯 아이콘(목록 썸네일)은 `slot/icon/XX.png`, 심볼 아이콘은 `slot/<slotId>/symbols/<symbolCode>.png` 식으로 저장 경로 규칙이 다르다
+- **에셋 유형이 다르다**: 슬롯 아이콘(목록 썸네일)과 심볼 아이콘은 저장 경로 규칙이 다르다
 - **수동 업로드가 휴먼 에러를 부른다**: 잘못된 심볼 코드 파일명, 확장자 대소문자 불일치, 불필요한 파일 포함 등
 - **장시간 걸린다**: 전체 슬롯 심볼을 순차 처리하면 FTP I/O, 오브젝트 스토리지 업로드 시간이 누적
 
@@ -69,16 +69,16 @@ public ThreadPoolTaskExecutor slotAssetSyncExecutor() {
 
 ### `@ConditionalOnProperty`로 환경별 Bean 활성화
 
-슬롯메이커 FTP 연동은 운영/스테이지 환경에서만 동작해야 한다. 개발 환경이나 로컬에서 빈이 생성되면 FTP 연결 실패로 앱이 뜨지 않는다. 관련 Bean 전체에 `@ConditionalOnProperty(name = "nsc.slotmaker.ftp.enabled", havingValue = "true")`를 적용했다.
+외부 에셋 FTP 연동은 운영/스테이지 환경에서만 동작해야 한다. 개발 환경이나 로컬에서 빈이 생성되면 FTP 연결 실패로 앱이 뜨지 않는다. 관련 Bean 전체에 `@ConditionalOnProperty(name = "asset.ftp.enabled", havingValue = "true")`를 적용했다.
 
 ```java
 @Service
-@ConditionalOnProperty(name = "nsc.slotmaker.ftp.enabled", havingValue = "true")
+@ConditionalOnProperty(name = "asset.ftp.enabled", havingValue = "true")
 public class SlotAssetSyncService { ... }
 
 @Configuration
 @EnableAsync
-@ConditionalOnProperty(name = "nsc.slotmaker.ftp.enabled", havingValue = "true")
+@ConditionalOnProperty(name = "asset.ftp.enabled", havingValue = "true")
 public class SlotAssetSyncAsyncConfig { ... }
 ```
 
@@ -140,7 +140,7 @@ private void performBackgroundAllSync(String taskId, SyncProgress progress) {
 
 이 기능의 발단은 **슬롯 운영팀의 요청**이었다. 신규 슬롯이 계속 늘면서 에셋 올리는 시간이 실제 업무 병목이 됐고, "버튼 하나로 끝낼 수 있게 해달라"가 원래 요구였다. 어드민 프론트 담당자와는 **API는 taskId만 돌려주고, 진행률은 별도 엔드포인트로 폴링**이라는 계약을 먼저 정해서, 프론트가 긴 응답을 기다리는 구조가 만들어지지 않게 했다.
 
-인프라 담당과는 **FTP 접근 권한, 오브젝트 스토리지 키 규칙**을 합의했다. 슬롯 번호 2자리, 심볼 코드 소문자 같은 규칙을 문서화해두고, `@ConditionalOnProperty` 토글로 운영 환경에서만 동작하도록 경계를 그어서 다른 환경에 영향이 없도록 했다.
+인프라 담당과는 **FTP 접근 권한, 오브젝트 스토리지 키 규칙**을 합의했다. 이름 규칙을 문서화해두고, `@ConditionalOnProperty` 토글로 운영 환경에서만 동작하도록 경계를 그어서 다른 환경에 영향이 없도록 했다.
 
 PR 리뷰에서 받은 가장 큰 피드백은 "개별 슬롯 실패 시 나머지는 어떻게 되나"였다. 초안에서는 `CompletableFuture.allOf`가 하나라도 예외가 나면 전체 실패로 흘러갔다. 리뷰 과정에서 "하나 실패했다고 전체를 다시 돌리면 안 된다"는 합의를 거쳐, 각 람다 내부에서 try/catch로 격리하는 현재 구조가 됐다.
 

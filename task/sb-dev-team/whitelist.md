@@ -1,6 +1,6 @@
 ---
 tags: [tasks]
-description: "점검 중 허용 IP만 통과시키는 화이트리스트에서 요청마다 하던 DB 조회를 10분 TTL 캐시로 바꿨다. Azure 뒤의 실제 클라이언트 IP 헤더와 캐시 강제 갱신을 다룬다."
+description: "점검 중 허용 IP만 통과시키는 화이트리스트에서 요청마다 하던 DB 조회를 10분 TTL 캐시로 바꿨다. 프록시 뒤에서 클라이언트 IP를 확인하는 방법과 캐시 강제 갱신을 다룬다."
 ---
 
 # IP 화이트리스트 구현
@@ -47,37 +47,11 @@ private boolean canBypass(HttpServletRequest request) {
 
 ## IP 추출 로직
 
-Azure 환경에 배포했기 때문에 클라이언트 IP 추출이 단순하지 않았다. 로드 밸런서나 프록시를 거치면 `request.getRemoteAddr()`는 실제 IP가 아닌 프록시 IP를 반환하기 때문이다.
+클라우드에 배포했기 때문에 클라이언트 IP 추출이 단순하지 않았다. 로드 밸런서나 프록시를 거치면 `request.getRemoteAddr()`는 실제 IP가 아닌 프록시 IP를 반환하기 때문이다.
 
-```java
-private String getRemoteAddress(HttpServletRequest request) {
-    final String[] IP_HEADER_CANDIDATES = {
-        "x-azure-clientip",       // Azure가 전달하는 실제 클라이언트 IP (1순위)
-        "X-Forwarded-For",
-        "Proxy-Client-IP",
-        "WL-Proxy-Client-IP",
-        "HTTP_X_FORWARDED_FOR",
-        // ...
-        "REMOTE_ADDR"
-    };
+프록시 뒤에서는 클라우드가 전달하는 클라이언트 IP 헤더를 확인해야 했다. 어떤 헤더에 실제 값이 담기는지는 배포한 뒤 요청의 헤더를 보고 정했다.
 
-    for (String header : IP_HEADER_CANDIDATES) {
-        String ip = request.getHeader(header);
-        if (ip != null && !ip.isEmpty() && !"unknown".equalsIgnoreCase(ip)) {
-            return ip.split(",")[0];  // X-Forwarded-For는 콤마로 여러 IP가 올 수 있음
-        }
-    }
-    return request.getRemoteAddr();
-}
-```
-
-Azure 환경에서는 `x-azure-clientip` 헤더에 실제 클라이언트 IP가 담겨 오기 때문에 이걸 1순위로 체크한다. 이 부분은 배포 후 실제 헤더 로그를 찍어보면서 확인했다.
-
-```java
-// 확인 로그 (배포 후 제거 예정)
-log.info("canByPass ip: {}", ip);
-log.info("canByPass HEADER {}: {}", name, request.getHeader(name));
-```
+IP 헤더는 요청하는 쪽도 넣을 수 있다. 그래서 신뢰하는 프록시가 값을 다시 쓰는 헤더만 허용 판단에 써야 한다.
 
 ---
 
@@ -109,7 +83,7 @@ TTL을 10분으로 설정해서 최대 10분 지연이 생기지만, 화이트�
 ```
 어드민: 화이트리스트 변경
     ↓
-POST /api/v2/admin/service/refresh { type: 1, cacheNames: ["WHITE_LIST"] }
+어드민의 캐시 갱신 API 호출 (대상: WHITE_LIST)
     ↓
 MQ Fanout → 모든 백엔드 서버
     ↓

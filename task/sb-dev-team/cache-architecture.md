@@ -110,7 +110,7 @@ class ProgramListCache extends ReloadableKeyedCache<ProgramEvent, Long> {
 
 ```mermaid
 flowchart TD
-    A["어드민 백엔드<br/>POST /api/v2/admin/service/refresh"] --> B["서비스 계층 reloadMemory(tableName)"]
+    A["어드민 백엔드<br/>캐시 갱신 API"] --> B["서비스 계층 reloadMemory(tableName)"]
     B --> C["DataPublisher.reloadMemory(tableName)"]
     C --> D["MQ Fanout 발행 (FANOUT_STATIC_DATA 토픽)"]
     D --> S1[백엔드 서버1]
@@ -130,7 +130,7 @@ Fanout이라 모든 인스턴스가 동시에 같은 메시지를 받는다. 특
 ```kotlin
 // 개념 설명용 의사코드
 @RestController
-@RequestMapping("/api/v2/admin/service/refresh")
+@RequestMapping("<어드민의 캐시 갱신 경로>")
 class RefreshResource(private val service: ServiceService) {
 
     @PostMapping
