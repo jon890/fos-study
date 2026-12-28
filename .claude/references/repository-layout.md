@@ -10,6 +10,7 @@
 - `database/`에는 데이터를 저장하고 검색하는 스토어를 둔다. MySQL, OpenSearch와 Redis가 해당한다.
 - Kafka는 메시지 브로커이므로 `database/`가 아닌 최상위 `kafka/`에 둔다.
 - `task/`에는 개념 설명이 아니라 실제 업무의 배경, 구현 과정과 회고를 둔다.
+- `AI/` 아래는 도구 이름이 아니라 주제로 나눈다. 여러 에이전트에게 일을 맡기는 방법과 사용 회고는 `AI/practice/`, 지침과 스킬을 쓰는 방법은 `AI/harness/`에 둔다.
 - `architecture/patterns/`에는 객체 협력 방식과 애플리케이션 경계를 둔다.
 - `architecture/distributed-systems/`에는 통신, 정합성, 메시징과 회복성을 둔다.
 - `architecture/evolution/`에는 API 호환성과 시스템 전환을 둔다.
