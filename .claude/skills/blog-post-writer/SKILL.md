@@ -15,7 +15,7 @@ description: 업무 경험이나 기술 학습 내용을 fos-study의 공개 블
 | 2 | 근거 확인 | 글에 쓸 이름과 수치마다 출처(코드, 커밋, 공식 문서, 직접 실행 결과)가 있다 | `references/publishing-policy.md` |
 | 3 | 본문 작성 | 제목과 첫 단락이 같은 질문에 답한다 | 업무 기록: `../../references/task-writing.md`, `references/writing-style.md` / 학습 문서: `../../references/blog-writing.md` |
 | 4 | 검사 | 한국어 검사기 종료 코드가 0이고 내부 링크 대상이 모두 있다 | `references/markdown-pitfalls.md` |
-| 5 | 미리보기 | `scripts/preview.sh` 종료 코드가 0이다 | |
+| 5 | 미리보기 | `scripts/preview.ts` 종료 코드가 0이다 | |
 | 6 | 커밋과 push | 사용자가 미리보기를 확인한 뒤 관심사별 커밋이 원격에 올라갔다 | |
 
 로컬 파일 작성까지만 요청받았으면 5단계에서 멈춘다.
@@ -77,7 +77,7 @@ description: 업무 경험이나 기술 학습 내용을 fos-study의 공개 블
 
 ```bash
 POST=database/postgresql/docker-parallel-query-dev-shm.md   # 검사할 글
-KOREAN_CHECK_DIR=$(printf '%s\n' "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"/plugins/cache/*/nhn-dev/*/skills/korean-check | sort -V | tail -1)
+KOREAN_CHECK_DIR=$(find "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/plugins/cache" -type d -path '*skills/korean-check' | sort -V | tail -1)
 node "$KOREAN_CHECK_DIR/scripts/check.ts" "$POST"
 ```
 
@@ -90,10 +90,10 @@ node "$KOREAN_CHECK_DIR/scripts/check.ts" "$POST"
 
 ```bash
 POST=database/postgresql/docker-parallel-query-dev-shm.md   # 미리볼 글
-bash .claude/skills/blog-post-writer/scripts/preview.sh "$POST"
+node .claude/skills/blog-post-writer/scripts/preview.ts "$POST"
 ```
 
-스크립트가 하는 일과 종료 코드는 `scripts/preview.sh` 머리말이 소유한다.
+스크립트가 하는 일과 종료 코드는 `scripts/preview.ts` 머리말이 소유한다.
 요약하면 HTML을 `/private/tmp/fos-study-preview/` 아래에 만들고, 사용자가 보는 Orca 탭에 띄우고, 같은 탭에서 Mermaid 렌더링을 확인한다.
 
 - 종료 코드가 1이면 Mermaid 문법 오류다. 글을 고치고 다시 실행하면 같은 탭이 갱신된다.

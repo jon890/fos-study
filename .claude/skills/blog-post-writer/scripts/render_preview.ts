@@ -1,3 +1,7 @@
+#!/usr/bin/env node
+// 글 하나를 fos-blog 형식의 HTML 파일로 만든다. 탭을 여는 일은 preview.ts 가 맡는다.
+//
+// 사용법: node render_preview.ts <글.md> <출력.html>
 import fs from "node:fs/promises";
 import path from "node:path";
 
@@ -5,7 +9,7 @@ const input = process.argv[2];
 const output = process.argv[3];
 
 if (!input || !output) {
-  throw new Error("usage: node render_fos_blog_preview.mjs <input.md> <output.html>");
+  throw new Error("usage: node render_preview.ts <input.md> <output.html>");
 }
 
 const markdown = await fs.readFile(input, "utf8");
@@ -14,7 +18,7 @@ const frontMatterBody = frontMatterMatch?.[1] ?? "";
 const thumbnailPath = frontMatterBody.match(/^thumbnail:\s*["']?([^"'\n]+)["']?\s*$/m)?.[1]?.trim();
 const markdownBody = frontMatterMatch ? markdown.slice(frontMatterMatch[0].length) : markdown;
 
-async function thumbnailDataUrl() {
+async function thumbnailDataUrl(): Promise<string | null> {
   if (!thumbnailPath || !thumbnailPath.startsWith("./")) return null;
   const absolutePath = path.resolve(path.dirname(input), thumbnailPath);
   try {
@@ -27,21 +31,21 @@ async function thumbnailDataUrl() {
   }
 }
 
-function escapeHtml(value) {
+function escapeHtml(value: string): string {
   return value
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;");
 }
 
-function renderInline(value) {
+function renderInline(value: string): string {
   return escapeHtml(value)
     .replace(/`([^`]+)`/g, "<code>$1</code>")
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
 }
 
-function renderTable(lines) {
+function renderTable(lines: string[]): string {
   const rows = lines.map((line) => line.trim().slice(1, -1).split("|").map((cell) => cell.trim()));
   const head = rows[0] ?? [];
   const body = rows.slice(2);
@@ -57,23 +61,23 @@ function renderTable(lines) {
   ].join("");
 }
 
-function render(markdownText) {
+function render(markdownText: string): string {
   const lines = markdownText.split(/\r?\n/);
-  const html = [];
+  const html: string[] = [];
   let index = 0;
-  let codeLang = null;
-  let codeLines = [];
-  let listItems = [];
-  let orderedStart = null;
-  let paragraphLines = [];
+  let codeLang: string | null = null;
+  let codeLines: string[] = [];
+  let listItems: string[] = [];
+  let orderedStart: number | null = null;
+  let paragraphLines: string[] = [];
 
-  function flushParagraph() {
+  function flushParagraph(): void {
     if (!paragraphLines.length) return;
     html.push(`<p>${renderInline(paragraphLines.join(" "))}</p>`);
     paragraphLines = [];
   }
 
-  function flushList() {
+  function flushList(): void {
     if (!listItems.length) return;
     const tag = orderedStart === null ? "ul" : "ol";
     const start = orderedStart !== null && orderedStart !== 1 ? ` start="${orderedStart}"` : "";
@@ -121,7 +125,7 @@ function render(markdownText) {
     if (/^\|.*\|$/.test(line) && index + 1 < lines.length && /^\|\s*-/.test(lines[index + 1])) {
       flushParagraph();
       flushList();
-      const tableLines = [];
+      const tableLines: string[] = [];
       while (index < lines.length && /^\|.*\|$/.test(lines[index])) {
         tableLines.push(lines[index]);
         index += 1;
