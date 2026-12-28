@@ -13,7 +13,7 @@
 - [LLM 내부 구조 읽는 순서](./llm/README.md) — Transformer 계산에서 환각과 긴 컨텍스트 실패까지 잇는 학습 순서
 - [Transformer는 입력을 어떻게 다음 토큰 확률로 바꾸는가](./llm/transformer-from-tokens-to-logits.md) — token, embedding, Q·K·V, FFN, logits, KV cache
 - [다음 토큰 예측은 왜 환각과 긴 컨텍스트 실패로 이어지는가](./llm/why-llms-hallucinate-and-lose-context.md) — 학습 목표와 자동회귀 생성에서 환각·위치 편향까지 이어지는 원리
-- [루프 트랜스포머는 파라미터를 늘리지 않고 어떻게 더 깊이 계산하는가](./llm/looped-transformer-recurrent-depth.md) — 같은 층을 다시 실행하는 구조, 메모리와 계산량, 2026년 12월에 나온 모델 비교
+- [루프 트랜스포머는 파라미터를 늘리지 않고 어떻게 더 깊이 계산하는가](./llm/looped-transformer-recurrent-depth.md) — 같은 레이어를 다시 실행하는 구조, 메모리와 계산량, 2026년 12월에 나온 모델 비교
 - [멀티모달 LLM](./llm/multimodal.md) — 이미지·음성을 함께 다루는 모델
 
 ## RAG
