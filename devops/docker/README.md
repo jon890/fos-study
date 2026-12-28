@@ -1,6 +1,9 @@
-# Docker
+---
+title: Docker
+description: 이미지와 상태 확인, 프로세스 격리
+---
 
-Docker 기본기와 운영 주제 학습 기록.
+# Docker
 
 - [Docker 기본기](./docker.md) — 컨테이너 개념, 이미지, 레이어
 - [Dockerfile의 HealthCheck](./health-check.md) — 컨테이너 상태 확인 지시어

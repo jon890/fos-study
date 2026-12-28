@@ -1,9 +1,12 @@
+---
+title: MySQL
+description: InnoDB 의 구조와 인덱스, 트랜잭션과 락, 운영
+---
+
 # MySQL
 
-MySQL과 InnoDB 스토리지 엔진 학습 기록. 아키텍처, 인덱스, 트랜잭션/락, EXPLAIN, 운영 주제로 묶었다.
+처음 읽는다면 아래 글부터 본다.
 
-이 폴더는 **짧은 탐색용 허브**다. 각 문서는 역할을 나눠 유지한다.
-- 빠르게 전체 지형을 보고 싶으면 이 README에서 출발
 - 인덱스 전체 그림은 [B-Tree 인덱스 허브](./b-tree-index.md)
 - 엔진 내부 구조를 공부 중이면 [InnoDB 스토리지 아키텍처](./innodb-storage-architecture.md)
 - 실행 계획 실전 진단은 [EXPLAIN / EXPLAIN ANALYZE](./explain-plan.md)

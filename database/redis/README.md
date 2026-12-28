@@ -1,6 +1,9 @@
-# Redis
+---
+title: Redis
+description: 캐시와 분산 락, Pub/Sub, 세션과 랭킹
+---
 
-Redis 자료구조·패턴·운영 학습 기록. 캐시, 분산 락, Pub/Sub, 세션, 랭킹 등 실전 주제를 묶었다.
+# Redis
 
 ## 기본
 

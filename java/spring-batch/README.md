@@ -1,3 +1,8 @@
+---
+title: Spring Batch
+description: 배치의 실행 생명주기와 실패 처리, 성능을 높이는 기법
+---
+
 # Spring Batch 학습 문서
 
 Spring Batch 5를 기준으로 생명주기, 내결함성과 메타데이터처럼 운영에서 다시 확인할 주제를 정리한다.
