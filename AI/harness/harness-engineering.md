@@ -1,5 +1,5 @@
 ---
-thumbnail: ./images/harness-engineering-thumbnail.jpg
+thumbnail: ./images/harness-engineering-thumbnail.png
 tags: [study]
 description: "장시간 에이전트의 하네스 설계를 외부 글 중심으로 정리하고, 개인 프로젝트 두 개를 비교해 CLAUDE.md 한 장에서 문서 라우팅과 ESLint 경계로 진화한 과정을 보인다."
 ---
