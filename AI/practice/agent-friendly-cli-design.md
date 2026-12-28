@@ -1,5 +1,5 @@
 ---
-thumbnail: ./images/agent-friendly-cli-design-thumbnail.jpg
+thumbnail: ./images/agent-friendly-cli-design-thumbnail.png
 tags: [study, insights]
 description: "직접 만든 업무 자동화 CLI를 에이전트로 호출하며 정한 설계 원칙으로, JSON 출력, stdout과 stderr 분리, 종료 코드, 모호한 입력의 에러 처리, 캐시 무효화를 다룬다."
 ---
