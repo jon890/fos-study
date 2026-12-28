@@ -1,5 +1,5 @@
 ---
-thumbnail: ./images/claude-teams-thumbnail.jpg
+thumbnail: ./images/claude-teams-thumbnail.png
 tags: [study]
 description: "Claude Code의 Agent 도구로 하위 에이전트를 만드는 팀 구조를 설명하고, 역할별 에이전트 타입, 병렬 실행, SendMessage, worktree 격리 사용법을 정리한다."
 index: false
