@@ -31,7 +31,7 @@ thumbnail: ./images/<글 파일명>-thumbnail.jpg
 저장 후 다음 명령으로 파일 존재와 비율을 확인한다.
 
 ```bash
-python3 .claude/skills/blog-post-writer/scripts/validate_thumbnail.py <글.md>
+node .claude/skills/blog-post-writer/scripts/validate_thumbnail.ts <글.md>
 ```
 
 검증이 실패하면 잘못된 `thumbnail` 값을 남기지 않는다. 이미지 생성에 실패해도 글 자체는 완성할 수 있으며, 이 경우 블로그 기본 이미지를 사용한다.
