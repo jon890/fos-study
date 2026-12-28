@@ -10,12 +10,7 @@ description: "신분증 이미지를 다루는 본인 인증을 별도 서버로
 스포츠 베팅 서비스에서 KYC(Know Your Customer, 본인 인증) 기능을 구현했다.
 신분증 이미지를 안전하게 저장하고, 어드민에서 승인/반려 처리하는 흐름이다.
 
-기능 구현은 2023년 3월 14일 첫 커밋부터 4월 11일 암호화 모듈까지 약 4주에 끝났다.
-`kyc-server` 저장소의 본인 커밋은 3월 27건과 4월 34건으로 61건이고,
-이후 12월까지 남은 다섯 건은 release 환경 추가, winston 로그 설정, 로그 옵션의 profile 분리처럼 설정 수준의 변경이다.
-저장소 자체는 2024년 2월까지 다른 팀원이 CORS 허용 도메인 추가와 MySQL 8 전환을 이어갔다.
-
-**이 서비스는 오픈 1달 만에 종료됐다.** 이 사실은 본인의 기억이며 커밋으로는 확인하지 않았다.
+2023년 3월 중순부터 약 4주에 기능을 만들었다.
 
 ---
 
@@ -25,7 +20,7 @@ KYC는 민감한 개인 정보(신분증 이미지, 개인 식별 정보)를 다
 
 ```mermaid
 flowchart TB
-    User[사용자] --> KYC["kyc-server (NestJS)"]
+    User[사용자] --> KYC["KYC 서버 (NestJS)"]
     KYC --> Blob["Azure Blob Storage"]
     KYC --> KYCDB["KYC DB (Prisma)"]
 
@@ -34,11 +29,11 @@ flowchart TB
     Admin --> MainDB["메인 DB (승인/반려 상태)"]
 ```
 
-kyc-server는 NestJS, TypeScript로 구현했고, 메인 백엔드와 다른 스택이다. 당시에 PII 격리 목적으로 별도 서비스를 두는 방향으로 결정이 났고, 내가 kyc-server와 어드민 백엔드의 KYC 관련 부분을 맡았다.
+KYC 서버는 NestJS, TypeScript로 구현했고, 메인 백엔드와 다른 스택이다. 당시에 PII 격리 목적으로 별도 서비스를 두는 방향으로 결정이 났고, 내가 KYC 서버와 어드민 백엔드의 KYC 관련 부분을 맡았다.
 
 ---
 
-## kyc-server: 파일 업로드
+## KYC 서버: 파일 업로드
 
 신분증 이미지를 받아 Azure Blob Storage에 저장한다. 파일명은 날짜, UUID 조합으로 생성해서 유추가 불가능하게 했다.
 
@@ -75,7 +70,7 @@ export class CryptService {
   private SALT_LENGTH = 64;
 
   constructor(private readonly configService: ConfigService) {
-    this.MASTER_KEY = configService.getOrThrow<string>('ENCRYPTION_MASTER_KEY');
+    this.MASTER_KEY = configService.getOrThrow<string>('<마스터 키의 설정 이름>');
   }
 
   encrypt(text: string) {
@@ -83,7 +78,7 @@ export class CryptService {
     const salt = crypto.randomBytes(this.SALT_LENGTH);
 
     // MASTER_KEY + salt → 32byte key 파생 (PBKDF2)
-    const key = crypto.pbkdf2Sync(this.MASTER_KEY, salt, 2145, 32, 'sha512');
+    const key = crypto.pbkdf2Sync(this.MASTER_KEY, salt, this.KDF_ITERATIONS, 32, 'sha512');
     const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
 
     const encrypted = Buffer.concat([cipher.update(text, 'utf-8'), cipher.final()]);
@@ -97,7 +92,7 @@ export class CryptService {
 
 결과 포맷이 `[salt(64) | iv(16) | tag(16) | ciphertext]`로 한 덩어리라, DB에는 컬럼 하나만 잡으면 된다. 복호화 시 같은 순서로 잘라서 복원한다.
 
-PBKDF2 iteration을 2145로 둔 이유는 코드 주석에 남겨뒀다: MASTER_KEY 자체가 이미 암호학적으로 강한 키라면 password 기반처럼 수만 번 돌릴 이유가 없다. KDF 비용이 요청당 암·복호화 레이턴시에 직결되니 불필요하게 높이지 말 것. (사용자가 입력한 password를 돌리는 경우는 10만 회 이상이 기본)
+PBKDF2의 반복 횟수는 비밀번호를 다룰 때보다 낮게 뒀다. MASTER_KEY 자체가 이미 암호학적으로 강한 키라는 전제에서다. KDF 비용은 요청마다 암호화와 복호화 시간에 더해진다. 사용자가 입력한 비밀번호를 돌리는 경우라면 훨씬 높게 잡아야 한다.
 
 GCM 모드는 auth tag를 함께 저장해야 복호화 시 무결성 검증이 된다. CBC만 쓰다가 GCM으로 넘어올 때 이 부분을 빼먹으면 "복호화는 되는데 변조 감지가 안 되는" 반쪽짜리 상태가 된다.
 
@@ -155,9 +150,9 @@ encryptObject(object: { [key: string]: unknown }, exclude?: string[]) {
 
 ## 배치: 6개월 경과 KYC 데이터 삭제
 
-**이 기능은 `kyc-server` 에 없다.** 사내 배치 저장소에 있는 별도 Spring Batch Job이고,
+**이 기능은 KYC 서버에 없다.** 사내 배치 저장소에 있는 별도 Spring Batch Job이고,
 2023년 3월 23일에 본인이 317줄 규모로 추가했다.
-`kyc-server` 는 NestJS 이고 이쪽은 Java 와 Spring Batch 라 같은 KYC 기능이면서 스택이 다르다.
+KYC 서버는 NestJS 이고 이쪽은 Java 와 Spring Batch 라 같은 KYC 기능이면서 스택이 다르다.
 
 이후 4월 7일에 다른 팀원이 같은 파일에 출금과 개인정보 관련 Job 을 더했다. 그 두 Job 은 본인 것이 아니다.
 
@@ -185,7 +180,7 @@ KYC 데이터는 메인 DB와 별도 KYC 전용 DB에 저장된다. 접근하는
 
 | 접근 주체 | 분리 방식 |
 | --- | --- |
-| kyc-server (NestJS) | Prisma client 를 둘로 나눠 `common-prisma.service.ts` 와 `kyc-prisma.service.ts` 로 관리 |
+| KYC 서버 (NestJS) | Prisma client 를 둘로 나눠 `common-prisma.service.ts` 와 `kyc-prisma.service.ts` 로 관리 |
 | 어드민 백엔드 (Spring Boot) | 프로파일 설정에 `kycDataSource` 를 메인 datasource 와 별도로 선언 |
 | 배치 (Spring Batch) | `KycConfiguration` 에서 KYC 전용 DataSource 와 TransactionManager 를 구성 |
 
@@ -260,7 +255,7 @@ app.enableCors({
 
 ## 협업
 
-KYC는 PII를 다루는 기능이라 관여한 팀이 많았다. 백엔드 메인 서비스와 어드민 백엔드 양쪽이 `kyc-server`를 **파일 접근의 단일 창구**로 쓰도록 계약했고, 승인/반려 정책은 운영팀과 같이 정했다. 다건 승인/반려 같은 어드민 UX 요구는 운영팀이 실제로 쓰면서 올린 피드백을 받아 추가한 것이다. 보안 리뷰에서 받은 지적 중 기억에 남는 건 **"암호화 키가 env에 직접 있는 것이 CI/CD 파이프라인의 실수에 취약하다"**였는데, 당시엔 배포 단계 시크릿 관리 프로세스로 마무리했다. 이 피드백이 아래 "지금 보면"의 KMS 회고로 이어진다.
+KYC는 PII를 다루는 기능이라 관여한 팀이 많았다. 백엔드 메인 서비스와 어드민 백엔드 양쪽이 KYC 서버를 **파일 접근의 단일 창구**로 쓰도록 계약했고, 승인/반려 정책은 운영팀과 같이 정했다. 다건 승인/반려 같은 어드민 UX 요구는 운영팀이 실제로 쓰면서 올린 피드백을 받아 추가한 것이다. 보안 리뷰에서는 키 관리에 관한 의견을 받았고, 이 피드백이 아래 "지금 보면"의 회고로 이어진다.
 
 ---
 
@@ -268,10 +263,10 @@ KYC는 PII를 다루는 기능이라 관여한 팀이 많았다. 백엔드 메�
 
 2023년 초 작업이라 지금이라면 몇 가지는 다르게 갔을 것이다.
 
-- **MASTER_KEY 관리**: env에서 직접 읽는 대신 Azure Key Vault / AWS KMS에 위탁했을 것이다. env 파일에 마스터 키가 들어 있는 건 배포 실수에 취약하다.
+- **키 관리**: 키를 애플리케이션이 직접 다루지 않고 외부 키 관리 서비스에 맡겼을 것이다.
 - **암호화 경계**: 암호문이 서비스 전 레이어를 떠도는 패턴 대신, Repository 레이어에서만 처리되도록 Prisma middleware나 entity extension으로 묶었을 것이다. "복호화 누락 버그"가 같은 자리에서 다시 생길 여지가 없어진다.
 
-반대로 잘 했다고 생각하는 건 **프로파일별 Logger를 전략 패턴으로 분리**한 부분이다. 당시엔 다소 과하다 싶었는데, 운영하면서 qa/performance 같은 추가 환경을 붙일 때 클래스 하나만 추가하면 돼서 부담이 적었다.
+반대로 잘 했다고 생각하는 건 **프로파일별 Logger를 전략 패턴으로 분리**한 부분이다. 환경을 추가할 때 클래스 하나만 추가하면 되는 구조다.
 
 ---
 

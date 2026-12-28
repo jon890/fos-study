@@ -33,15 +33,15 @@ Cursor는 `.cursor/rules/` 디렉토리의 `.mdc` 파일을 에이전트 컨텍�
 
 ```
 .cursor/rules/
-├── nsc-slot-service/
+├── slot-service/
 │   ├── slot-rules.mdc          # 슬롯 개발 공통 규칙 (패키지 위치, 아키텍처)
 │   ├── slot-simulator.mdc      # 시뮬레이터 작성 가이드
 │   ├── slot-test-rules.mdc     # 테스트 코드 작성 규칙
 │   ├── user-engage.mdc         # UserEngageService 사용 규칙
 │   ├── rcc-slot.mdc            # RCC 시스템 구조 및 슬롯별 대응 방법
-│   ├── nsc_00000036-rules.mdc  # Slot 36 (라인 + 코인 레벨링) 전용 규칙
-│   ├── nsc_00000041-rules.mdc  # Slot 41 (빙고 메커니즘) 전용 규칙
-│   ├── nsc_00000047-rules.mdc  # Slot 47 (웨이(243) + Sync Reel) 전용 규칙
+│   ├── slot-a-rules.mdc        # 라인 + 코인 레벨링 슬롯 전용 규칙
+│   ├── slot-b-rules.mdc        # 빙고 메커니즘 슬롯 전용 규칙
+│   ├── slot-c-rules.mdc        # 웨이(243) + Sync Reel 슬롯 전용 규칙
 │   └── ... (슬롯별 10종 이상)
 └── meta-service-rules.mdc      # 메타 서비스 규칙
 ```
@@ -59,9 +59,9 @@ Cursor는 `.cursor/rules/` 디렉토리의 `.mdc` 파일을 에이전트 컨텍�
 ```markdown
 ## 핵심 도메인 객체 및 패키지 위치
 
-- SlotStageType: com.nhn.nscplatform.constants.slot.SlotStageType
-- ReelResult: com.nhn.slot.slotcore.application.valueobject.ReelResult
-- SpinResultParameter: com.nhn.slot.slotcore.application.valueobject.slot.SpinResultParameter
+- SlotStageType: <스테이지 타입의 전체 패키지 경로>
+- ReelResult: <릴 결과의 전체 패키지 경로>
+- SpinResultParameter: <스핀 파라미터의 전체 패키지 경로>
 
 ## 슬롯 아키텍처
 
